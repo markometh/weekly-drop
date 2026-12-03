@@ -15,7 +15,9 @@
    "why": "Made-up hero item to check the Top 3 row.",
    "url": "https://example.com/test",
    "img": "https://picsum.photos/seed/wd1/800/1000",
-   "label": "1 / NORDLICHT"
+   "label": "1 / NORDLICHT",
+   "eu": true,
+   "raffle": false
   },
   {
    "brand": "KOMET",
@@ -28,7 +30,9 @@
    "url": "https://example.com/test",
    "img": "https://picsum.photos/seed/wd2/800/1000",
    "status": "RAFFLE",
-   "label": "2 / KOMET × ATELIER TEST"
+   "label": "2 / KOMET × ATELIER TEST",
+   "eu": false,
+   "raffle": true
   },
   {
    "brand": "STUDIO GRAU",
@@ -40,7 +44,9 @@
    "why": "Made-up premium item to check the third column.",
    "url": "https://example.com/test",
    "img": "https://picsum.photos/seed/wd3/800/1000",
-   "label": "3 / STUDIO GRAU"
+   "label": "3 / STUDIO GRAU",
+   "eu": true,
+   "raffle": false
   }
  ],
  "areas": [
@@ -61,7 +67,9 @@
        "where": "Test retailers",
        "why": "Test item one of three.",
        "url": "https://example.com/test",
-       "img": "https://picsum.photos/seed/wd4/800/1000"
+       "img": "https://picsum.photos/seed/wd4/800/1000",
+       "eu": true,
+       "raffle": false
       },
       {
        "brand": "NORDLICHT",
@@ -72,7 +80,9 @@
        "where": "Test retailers",
        "why": "Test item two of three.",
        "url": "https://example.com/test",
-       "img": "https://picsum.photos/seed/wd5/800/1000"
+       "img": "https://picsum.photos/seed/wd5/800/1000",
+       "eu": false,
+       "raffle": false
       },
       {
        "brand": "NORDLICHT",
@@ -83,7 +93,9 @@
        "where": "Test retailers",
        "why": "Test item three of three.",
        "url": "https://example.com/test",
-       "img": "https://picsum.photos/seed/wd6/800/1000"
+       "img": "https://picsum.photos/seed/wd6/800/1000",
+       "eu": true,
+       "raffle": false
       }
      ]
     },
@@ -99,7 +111,9 @@
        "where": "Test retailers",
        "why": "A brand with a single item — should sit left in the 3-column grid.",
        "url": "https://example.com/test",
-       "img": "https://picsum.photos/seed/wd7/800/1000"
+       "img": "https://picsum.photos/seed/wd7/800/1000",
+       "eu": true,
+       "raffle": false
       }
      ]
     }
@@ -124,7 +138,9 @@
        "why": "Two items — should fill two of three columns.",
        "url": "https://example.com/test",
        "img": "https://picsum.photos/seed/wd8/800/1000",
-       "status": "RAFFLE"
+       "status": "RAFFLE",
+       "eu": false,
+       "raffle": true
       },
       {
        "brand": "KOMET",
@@ -136,7 +152,9 @@
        "why": "Second item of two.",
        "url": "https://example.com/test",
        "img": "https://picsum.photos/seed/wd9/800/1000",
-       "status": "SOLD OUT"
+       "status": "SOLD OUT",
+       "eu": true,
+       "raffle": false
       }
      ]
     }
@@ -163,7 +181,9 @@
          "where": "studiograu.example",
          "why": "Test premium item.",
          "url": "https://example.com/test",
-         "img": "https://picsum.photos/seed/wd10/800/1000"
+         "img": "https://picsum.photos/seed/wd10/800/1000",
+         "eu": true,
+         "raffle": false
         }
        ]
       }
@@ -200,7 +220,9 @@
        "why": "Test apparel item.",
        "url": "https://example.com/test",
        "img": "https://picsum.photos/seed/wd11/800/1000",
-       "cat": "APPAREL"
+       "cat": "APPAREL",
+       "eu": false,
+       "raffle": false
       },
       {
        "brand": "HAFEN",
@@ -212,7 +234,9 @@
        "why": "Test accessory item.",
        "url": "https://example.com/test",
        "img": "https://picsum.photos/seed/wd12/800/1000",
-       "cat": "ACCESSORY"
+       "cat": "ACCESSORY",
+       "eu": true,
+       "raffle": false
       },
       {
        "brand": "HAFEN",
@@ -224,7 +248,9 @@
        "why": "Test home item.",
        "url": "https://example.com/test",
        "img": "https://picsum.photos/seed/wd13/800/1000",
-       "cat": "HOME"
+       "cat": "HOME",
+       "eu": true,
+       "raffle": false
       }
      ]
     }

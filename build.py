@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """The Weekly Drop — static site + teaser email builder.
 
-Usage:
-  python3 build.py                 # rebuild every page from data/*.json
-  python3 build.py --email ID      # also write email-ID.html (teaser, no images) to stdout path
-Each issue is one JSON file in data/ (see docs/example-issue.json for the shape).
-Issues are listed newest first by their "order" number; index.html opens the newest one.
+  python3 build.py                       rebuild the site from data/*.json
+  python3 build.py --email NN OUT.html   also write the image-free teaser mail for issue NN
+
+One JSON file per issue in data/ (shape: docs/example-issue.json). Newest = highest "order".
+Builds: issues/<id>.html, index.html (newest issue), archive.html, search.html, search.json.
+Item fields: brand, name, cw, price, date, where, why, url, img, status?, cat?, label? (Top 3),
+             raffle? (bool), eu? (bool: buyable in Germany/EU).
 """
 import json, glob, os, sys, html
 
@@ -20,32 +22,80 @@ def load():
     return sorted(issues, key=lambda i: i["order"], reverse=True)
 
 
+def area_items(a):
+    out = []
+    for b in a.get("brands", []):
+        out += b["items"]
+    for p in a.get("parts", []):
+        for b in p.get("brands", []):
+            out += b["items"]
+    return out
+
+
 def count(issue):
-    n = len(issue["top"])
-    for a in issue["areas"]:
-        for b in a.get("brands", []):
-            n += len(b["items"])
-        for p in a.get("parts", []):
-            for b in p.get("brands", []):
-                n += len(b["items"])
-    return n
+    return len(issue["top"]) + sum(len(area_items(a)) for a in issue["areas"])
 
 
-# ---------------- website ----------------
+def is_raffle(it):
+    return bool(it.get("raffle")) or "RAFFLE" in (it.get("status") or "").upper()
+
+
+# ---------------- shared page parts ----------------
+def head(title, desc, image, rel):
+    img = image or f"{SITE}assets/og.png"
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#006B3F">
+<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="{E(img)}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{rel}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png"><link rel="stylesheet" href="{rel}assets/style.css"></head><body>'''
+
+
+def nav(issues, current, rel):
+    """Desktop sidebar. rel = path back to site root ('' or '../')."""
+    lis = "".join(
+        f'<li><a{" class=on aria-current=page" if i["id"] == current else ""} href="{rel}issues/{E(i["id"])}.html">Issue {E(i["label"])}<span>{E(i["dates"])}</span></a></li>'
+        for i in issues)
+    extra = "".join(f'<li class="x"><a{" class=on" if current == k else ""} href="{rel}{k}.html">{t}</a></li>' for k, t in (("archive", "Archive"), ("search", "Search")))
+    return f'<nav class="side"><a class="wm" href="{rel}index.html">The<br>Weekly<br>Drop</a><p>Issues</p><ul>{lis}</ul><ul class="more">{extra}</ul></nav>'
+
+
+def mnav(issues, current, rel):
+    """Mobile issue menu under the masthead (swipeable)."""
+    lis = "".join(
+        f'<li><a{" class=on aria-current=page" if i["id"] == current else ""} href="{rel}issues/{E(i["id"])}.html">Issue {E(i["label"])}<span>{E(i["dates"])}</span></a></li>'
+        for i in issues)
+    lis += "".join(f'<li><a{" class=on" if current == k else ""} href="{rel}{k}.html">{t}<span>{s}</span></a></li>'
+                   for k, t, s in (("archive", "Archive", "All issues"), ("search", "Search", "All releases")))
+    return f'<div class="mnav" aria-label="Issues"><ul>{lis}</ul></div>'
+
+
+def mast():
+    return '<div class="mast"><h1>The Weekly Drop</h1><p>FOOTWEAR &amp; STREETWEAR</p></div>'
+
+
+FOOT = '<footer>Compiled by Claude — sources linked on each item — prices &amp; dates as reported</footer>'
+MNAV_JS = "<script>(function(){var a=document.querySelector('.mnav a.on');if(a&&a.parentNode.offsetLeft>window.innerWidth/2){a.parentNode.parentNode.scrollLeft=a.parentNode.offsetLeft-14}})();</script>"
+
+
+# ---------------- issue page ----------------
 def card(it, label=None):
-    brand = it.get("brand", "")
-    img = it.get("img")
-    pic = (f'<div class="pic"><span>{E(brand)}</span><img src="{E(img)}" alt="{E(it["name"])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>'
-           if img else f'<div class="pic"><span>{E(brand)}</span></div>')
+    brand, url, img = it.get("brand", ""), it["url"], it.get("img")
+    inner = f'<span>{E(brand)}</span>' + (f'<img src="{E(img)}" alt="{E(it["name"])}" loading="lazy" onerror="this.remove()">' if img else "")
+    pic = f'<a class="pic" href="{E(url)}" target="_blank" rel="noopener" aria-label="{E(it["name"])} — shop">{inner}</a>'
     cat = f'<br><span class="g">{E(it["cat"])}</span>' if it.get("cat") else ""
     st = f'<br><b>{E(it["status"])}</b>' if it.get("status") else ""
     lab = f'<b>{E(label)}</b><br>' if label else ""
-    return (f'<article>{pic}<p class="cap">{lab}<b>{E(it["name"])}</b>{cat}<br>{E(it["cw"])}<br>{E(it["price"])} — {E(it["date"])}<br>{E(it["where"])}{st}</p>'
-            f'<p class="why">{E(it["why"])}</p><a class="shop" href="{E(it["url"])}">SHOP</a></article>')
+    eu = it.get("eu")
+    attrs = f' data-brand="{E(brand.upper())}" data-raffle="{1 if is_raffle(it) else 0}" data-eu="{1 if eu else 0}"'
+    return (f'<article{attrs}>{pic}<p class="cap">{lab}<b>{E(it["name"])}</b>{cat}<br>{E(it["cw"])}<br>{E(it["price"])} — {E(it["date"])}<br>{E(it["where"])}{st}</p>'
+            f'<p class="why">{E(it["why"])}</p><a class="shop" href="{E(url)}" target="_blank" rel="noopener">SHOP</a></article>')
 
 
 def brands(bs):
-    return "".join(f'<h4><b>{E(b["name"])}</b> ({len(b["items"])})</h4><div class="grid">{"".join(card(x) for x in b["items"])}</div>' for b in bs)
+    return "".join(f'<div class="brand"><h4><b>{E(b["name"])}</b> (<span class="n">{len(b["items"])}</span>)</h4>'
+                   f'<div class="grid">{"".join(card(x) for x in b["items"])}</div></div>' for b in bs)
 
 
 def nothing(t):
@@ -55,57 +105,128 @@ def nothing(t):
 def area(a, total):
     body = brands(a.get("brands", []))
     for p in a.get("parts", []):
-        body += f'<h5>{E(p["label"])}</h5>' + brands(p.get("brands", [])) + nothing(p.get("nothing"))
+        body += f'<div class="part"><h5>{E(p["label"])}</h5>' + brands(p.get("brands", [])) + nothing(p.get("nothing")) + '</div>'
     body += nothing(a.get("nothing"))
-    return (f'<section id="area{a["n"]}"><p class="ct">0{a["n"]} / 0{total}</p><h2>{E(a["title"])}</h2><p class="sub">{E(a["sub"])}</p><hr>{body}'
-            f'<p class="back"><a href="#top">BACK TO INDEX</a></p></section>')
+    return (f'<section class="area" id="area{a["n"]}"><p class="ct">0{a["n"]} / 0{total}</p><h2>{E(a["title"])}</h2><p class="sub">{E(a["sub"])}</p><hr>'
+            f'{body}<p class="nomatch">No releases match the filter in this area.</p><p class="back"><a href="#top">BACK TO TOP</a></p></section>')
 
 
-def nav(issues, current, prefix):
-    lis = "".join(
-        f'<li><a{" class=on" if i["id"] == current else ""} href="{prefix}{E(i["id"])}.html">Issue {E(i["label"])}<span>{E(i["dates"])}</span></a></li>'
-        for i in issues)
-    return f'<nav><a class="wm" href="{prefix}../index.html">The<br>Weekly<br>Drop</a><p>Issues</p><ul>{lis}</ul></nav>'
+def toolbar(issue, rel):
+    secs = "".join(f'<a href="#area{a["n"]}" title="{E(a["title"])}">0{a["n"]}<span> {E(a["title"])}</span></a>' for a in issue["areas"])
+    names = sorted({(it.get("brand") or "").upper() for a in issue["areas"] for it in area_items(a)} - {""})
+    opts = "".join(f'<option value="{E(n)}">{E(n)}</option>' for n in names)
+    return (f'<div class="tools" id="tools"><div class="secs">{secs}</div><div class="filters">'
+            f'<button type="button" data-f="raffle" aria-pressed="false">Raffles</button>'
+            f'<button type="button" data-f="eu" aria-pressed="false">EU</button>'
+            f'<label class="sel"><span class="vh">Brand</span><select id="brandsel"><option value="">All brands</option>{opts}</select></label>'
+            f'<a class="srch" href="{rel}search.html">Search</a></div></div>')
 
 
-def mnav(issues, current):
-    lis = "".join(
-        f'<li><a{" class=on aria-current=page" if i["id"] == current else ""} href="{E(i["id"])}.html">Issue {E(i["label"])}<span>{E(i["dates"])}</span></a></li>'
-        for i in issues)
-    return f'<div class="mnav" aria-label="Issues"><ul>{lis}</ul></div>'
+FILTER_JS = """<script>(function(){
+var st={raffle:false,eu:false,brand:''};
+function run(){
+ document.querySelectorAll('.area article').forEach(function(a){
+  var ok=(!st.raffle||a.dataset.raffle==='1')&&(!st.eu||a.dataset.eu==='1')&&(!st.brand||a.dataset.brand===st.brand);
+  a.hidden=!ok;});
+ document.querySelectorAll('.area .brand').forEach(function(b){
+  var v=b.querySelectorAll('article:not([hidden])').length;b.hidden=v===0;b.querySelector('.n').textContent=v;});
+ var on=st.raffle||st.eu||st.brand;
+ document.querySelectorAll('.area').forEach(function(s){
+  var v=s.querySelectorAll('article:not([hidden])').length;s.classList.toggle('empty',on&&v===0);s.classList.toggle('filtered',!!on);});
+}
+document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+ var k=b.dataset.f;st[k]=!st[k];b.setAttribute('aria-pressed',st[k]);run();});});
+var s=document.getElementById('brandsel');if(s)s.addEventListener('change',function(){st.brand=s.value;run();});
+})();</script>"""
 
 
 def page(issue, issues):
     total = len(issue["areas"])
     top = "".join(card(it, it.get("label")) for it in issue["top"])
-    idx = "".join(f'<li><a href="#area{a["n"]}">0{a["n"]}&nbsp;&nbsp;&nbsp;{E(a["title"])}</a></li>' for a in issue["areas"])
+    idx = "".join(f'<li><a href="#area{a["n"]}">0{a["n"]}&nbsp;&nbsp;&nbsp;{E(a["title"])}<span>{len(area_items(a))}</span></a></li>' for a in issue["areas"])
     coming = "".join(
         f'<tr><td colspan="3" class="cat">{E(c["cat"])}</td></tr>' +
-        "".join(f'<tr><td>{E(r["day"])}</td><td>{E(r["text"])}</td><td class="r"><a href="{E(r["url"])}">SHOP</a></td></tr>' for r in c["rows"])
+        "".join(f'<tr><td>{E(r["day"])}</td><td>{E(r["text"])}</td><td class="r"><a href="{E(r["url"])}" target="_blank" rel="noopener">SHOP</a></td></tr>' for r in c["rows"])
         for c in issue["coming"])
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Weekly Drop — Issue {E(issue["label"])}</title><meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="../assets/style.css"></head><body>
-{nav(issues, issue["id"], "")}
-<main id="top">
+    img = issue["top"][0].get("img") if issue["top"] else None
+    return (head(f'The Weekly Drop — Issue {issue["label"]} ({issue["dates"]})', issue["intro"], img, "../")
+            + nav(issues, issue["id"], "../") +
+            f'''<div class="wrap"><main id="top">
 <div class="bar"><span>ISSUE {E(issue["label"])}</span><span>{E(issue["dates"])}</span><span>{count(issue)} RELEASES</span></div>
-<div class="mast"><h1>The Weekly Drop</h1><p>FOOTWEAR &amp; STREETWEAR</p></div>
-{mnav(issues, issue["id"])}
+{mast()}{mnav(issues, issue["id"], "../")}
 <p class="intro">{E(issue["intro"])}</p>
-<div class="grid">{top}</div>
+<div class="grid top">{top}</div>
 <ul class="index">{idx}</ul>
+{toolbar(issue, "../")}
 {"".join(area(a, total) for a in issue["areas"])}
-<section><h2>Coming up</h2><table>{coming}</table></section>
-<script>(function(){{var a=document.querySelector('.mnav a.on');if(a&&a.parentNode.offsetLeft>window.innerWidth/2){{a.parentNode.parentNode.scrollLeft=a.parentNode.offsetLeft-14}}}})();</script>
-<footer>Compiled by Claude — sources linked on each item — prices &amp; dates as reported</footer>
-</main></body></html>'''
+<section><h2>Coming up</h2><table class="cu">{coming}</table></section>
+{FOOT}</main></div>{MNAV_JS}{FILTER_JS}</body></html>''')
 
 
 def index(latest):
     u = f"issues/{latest['id']}.html"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Weekly Drop</title>'
-            f'<meta http-equiv="refresh" content="0; url={u}"><link rel="canonical" href="{u}"></head>'
+            f'<meta http-equiv="refresh" content="0; url={u}"><link rel="canonical" href="{u}"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"></head>'
             f'<body style="font-family:Helvetica,Arial,sans-serif"><a href="{u}">The Weekly Drop — latest issue</a></body></html>')
+
+
+# ---------------- archive + search ----------------
+def archive(issues):
+    tiles = ""
+    for i in issues:
+        t = i["top"][0] if i["top"] else {}
+        img = t.get("img")
+        pic = f'<span>{E(t.get("brand", ""))}</span>' + (f'<img src="{E(img)}" alt="" loading="lazy" onerror="this.remove()">' if img else "")
+        tiles += (f'<article><a class="pic" href="issues/{E(i["id"])}.html">{pic}</a><p class="cap"><b>Issue {E(i["label"])}</b><br>{E(i["dates"])}<br>{count(i)} releases</p>'
+                  f'<p class="why">{E(i["intro"])}</p><a class="shop" href="issues/{E(i["id"])}.html">READ ISSUE</a></article>')
+    return (head("The Weekly Drop — Archive", "Every issue of The Weekly Drop.", None, "") + nav(issues, "archive", "") +
+            f'<div class="wrap"><main id="top"><div class="bar"><span>ARCHIVE</span><span>{len(issues)} ISSUES</span><span>&nbsp;</span></div>{mast()}{mnav(issues, "archive", "")}'
+            f'<h2 class="pt">Archive</h2><hr><div class="grid">{tiles}</div>{FOOT}</main></div>{MNAV_JS}</body></html>')
+
+
+def search_index(issues):
+    rows = []
+    for i in issues:
+        for it in i["top"]:
+            rows.append((i, "Top 3", it))
+        for a in i["areas"]:
+            for it in area_items(a):
+                rows.append((i, a["title"], it))
+    return [dict(n=it["name"], b=it.get("brand", ""), c=it.get("cw", ""), p=it.get("price", ""), d=it.get("date", ""),
+                 w=it.get("where", ""), s=it.get("status", ""), u=it["url"], m=it.get("img", ""), a=area_,
+                 i=i["id"], l=i["label"], r=1 if is_raffle(it) else 0) for i, area_, it in rows]
+
+
+SEARCH_JS = """<script>(function(){
+var data=[],q=document.getElementById('q'),out=document.getElementById('res'),info=document.getElementById('info');
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function show(){
+ var t=q.value.trim().toLowerCase();
+ if(t.length<2){out.innerHTML='';info.textContent=data.length+' releases across all issues. Type at least 2 letters.';return}
+ var w=t.split(/\\s+/),hit=data.filter(function(r){var h=(r.n+' '+r.b+' '+r.c+' '+r.w+' '+r.s+' '+r.a).toLowerCase();return w.every(function(x){return h.indexOf(x)>-1})});
+ info.textContent=hit.length+' result'+(hit.length===1?'':'s');
+ out.innerHTML=hit.slice(0,90).map(function(r){return '<article><a class="pic" href="'+esc(r.u)+'" target="_blank" rel="noopener"><span>'+esc(r.b)+'</span>'+(r.m?'<img src="'+esc(r.m)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</a>'+
+  '<p class="cap"><b>'+esc(r.n)+'</b><br>'+esc(r.c)+'<br>'+esc(r.p)+' — '+esc(r.d)+'<br>'+esc(r.w)+(r.s?'<br><b>'+esc(r.s)+'</b>':'')+'</p>'+
+  '<p class="why"><a href="issues/'+esc(r.i)+'.html">Issue '+esc(r.l)+'</a> · '+esc(r.a)+'</p><a class="shop" href="'+esc(r.u)+'" target="_blank" rel="noopener">SHOP</a></article>'}).join('');
+}
+fetch('search.json').then(function(r){return r.json()}).then(function(d){data=d;var u=new URLSearchParams(location.search).get('q');if(u)q.value=u;show()})
+ .catch(function(){info.textContent='Search index could not be loaded.'});
+q.addEventListener('input',show);q.focus();
+})();</script>"""
+
+
+def search(issues):
+    return (head("The Weekly Drop — Search", "Search every release in The Weekly Drop.", None, "") + nav(issues, "search", "") +
+            f'<div class="wrap"><main id="top"><div class="bar"><span>SEARCH</span><span>ALL ISSUES</span><span>&nbsp;</span></div>{mast()}{mnav(issues, "search", "")}'
+            f'<h2 class="pt">Search</h2><hr><label class="vh" for="q">Search releases</label>'
+            f'<input id="q" type="search" placeholder="e.g. Jordan 4, raffle, Supreme" autocomplete="off"><p class="none" id="info">Loading…</p>'
+            f'<div class="grid" id="res"></div>{FOOT}</main></div>{MNAV_JS}{SEARCH_JS}</body></html>')
+
+
+def holding():
+    return (head("The Weekly Drop", "Weekly footwear & streetwear releases.", None, "") +
+            '<div class="wrap"><main id="top" class="solo">' + mast() +
+            '<p class="intro">Issue 01 arrives Monday, 7 December 2026.</p></main></div></body></html>')
 
 
 # ---------------- teaser email (no images) ----------------
@@ -141,19 +262,18 @@ def email(issue):
     for k, t in enumerate(issue["top"]):
         e.append(f'<tr><td style="border-top:1px solid #000000;padding:12px 0;{F}"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;"><tr>'
                  f'<td width="56" valign="top" style="width:56px;font-size:28px;line-height:26px;font-weight:700;letter-spacing:-1px;{F}">{k + 1}</td>'
-                 f'<td valign="top" style="{cap}"><b>{E(t["label"].split(" / ", 1)[-1])}</b><br>{E(t["name"])} — {E(t["cw"])}<br>{E(t["price"])} — {E(t["date"])} — {E(t["where"])}'
+                 f'<td valign="top" style="{cap}"><b>{E(t.get("label", t.get("brand", "")).split(" / ", 1)[-1])}</b><br>{E(t["name"])} — {E(t["cw"])}<br>{E(t["price"])} — {E(t["date"])} — {E(t["where"])}'
                  f'<div style="font-size:11px;line-height:16px;color:#555555;text-transform:none;padding-top:4px;{F}">{E(t["why"])}</div>'
                  f'<div style="padding-top:6px;">{link(t["url"])}</div></td></tr></table></td></tr>')
     e.append(rule() + sp(64) + f'<tr><td style="{title}">IN THIS ISSUE</td></tr>' + sp(24))
     for a in issue["areas"]:
-        n = sum(len(b["items"]) for b in a.get("brands", [])) + sum(len(b["items"]) for p in a.get("parts", []) for b in p.get("brands", []))
+        n = len(area_items(a))
         tease = issue.get("teaser", {}).get(str(a["n"])) or ("Quiet week" if n == 0 else "")
         e.append(f'<tr><td style="border-top:1px solid #000000;padding:12px 0;{F}"><a href="{url}#area{a["n"]}" style="color:#000000;text-decoration:none;display:block;{cap}">'
                  f'<b>0{a["n"]}&nbsp;&nbsp;&nbsp;{E(a["title"])}</b>&nbsp;({n})<br><span style="color:#555555;">{E(tease)}</span></a></td></tr>')
     e.append(rule() + sp(64) + f'<tr><td style="{title}">COMING UP</td></tr>' + sp(24))
     e.append('<tr><td><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;">')
-    rows = [r for c in issue["coming"] for r in c["rows"]][:5]
-    for r in rows:
+    for r in [r for c in issue["coming"] for r in c["rows"]][:5]:
         e.append(f'<tr><td width="60" valign="top" style="width:60px;border-top:1px solid #000000;padding:8px 0;{cap}">{E(r["day"])}</td>'
                  f'<td valign="top" style="border-top:1px solid #000000;padding:8px 0;{cap}">{E(r["text"])}</td>'
                  f'<td width="60" valign="top" align="right" style="width:60px;border-top:1px solid #000000;padding:8px 0;text-align:right;{cap}">{link(r["url"])}</td></tr>')
@@ -165,26 +285,29 @@ def email(issue):
     return "".join(e)
 
 
+def w(path, text):
+    open(os.path.join(ROOT, path), "w", encoding="utf-8").write(text)
+
+
 def main():
     issues = load()
+    os.makedirs(os.path.join(ROOT, "issues"), exist_ok=True)
+    w(".nojekyll", "")
     if not issues:
-        open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
-            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>The Weekly Drop</title><link rel="stylesheet" href="assets/style.css"></head><body><main style="margin:0 auto">'
-            '<div class="mast"><h1>The Weekly Drop</h1><p>FOOTWEAR &amp; STREETWEAR</p></div>'
-            '<p class="intro">Issue 01 arrives Monday, 7 December 2026.</p></main></body></html>')
+        w("index.html", holding())
         print("no issues yet")
         return
-    os.makedirs(os.path.join(ROOT, "issues"), exist_ok=True)
     for i in issues:
-        open(os.path.join(ROOT, "issues", f"{i['id']}.html"), "w", encoding="utf-8").write(page(i, issues))
-    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(index(issues[0]))
-    open(os.path.join(ROOT, ".nojekyll"), "w").write("")
+        w(f"issues/{i['id']}.html", page(i, issues))
+    w("index.html", index(issues[0]))
+    w("archive.html", archive(issues))
+    w("search.html", search(issues))
+    w("search.json", json.dumps(search_index(issues), ensure_ascii=False, separators=(",", ":")))
     if "--email" in sys.argv:
-        iid = sys.argv[sys.argv.index("--email") + 1]
-        issue = next(i for i in issues if i["id"] == iid)
-        out = sys.argv[sys.argv.index("--email") + 2] if len(sys.argv) > sys.argv.index("--email") + 2 else f"/tmp/email-{iid}.html"
-        open(out, "w", encoding="utf-8").write(email(issue))
+        k = sys.argv.index("--email")
+        iid = sys.argv[k + 1]
+        out = sys.argv[k + 2] if len(sys.argv) > k + 2 else f"/tmp/email-{iid}.html"
+        open(out, "w", encoding="utf-8").write(email(next(i for i in issues if i["id"] == iid)))
         print("email:", out)
     print("built", len(issues), "issue(s); latest:", issues[0]["id"])
 
