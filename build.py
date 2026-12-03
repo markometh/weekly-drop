@@ -6,8 +6,7 @@
 
 One JSON file per issue in data/ (shape: docs/example-issue.json). Newest = highest "order".
 Builds: issues/<id>.html, index.html (newest issue), archive.html, search.html, search.json.
-Item fields: brand, name, cw, price, date, where, why, url, img, status?, cat?, label? (Top 3),
-             raffle? (bool), eu? (bool: buyable in Germany/EU).
+Item fields: brand, name, cw, price, date, where, why, url, img, status?, cat?, label? (Top 3).
 """
 import json, glob, os, sys, html
 
@@ -45,20 +44,31 @@ def head(title, desc, image, rel):
     img = image or f"{SITE}assets/og.png"
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#006B3F">
+<meta name="color-scheme" content="light dark"><script>try{{var t=localStorage.getItem('wd-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><meta name="theme-color" content="#006B3F">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="{E(img)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{rel}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png"><link rel="stylesheet" href="{rel}assets/style.css"></head><body>'''
 
 
-def nav(issues, current, rel):
-    """Desktop sidebar. rel = path back to site root ('' or '../')."""
+THEME = ('<div class="theme" role="group" aria-label="Colour mode">'
+         '<button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div>')
+
+
+def nav(issues, current, rel, brands_=None):
+    """Desktop sidebar: wordmark, light/dark, search, brand filter (issue pages), issues, archive."""
     lis = "".join(
         f'<li><a{" class=on aria-current=page" if i["id"] == current else ""} href="{rel}issues/{E(i["id"])}.html">Issue {E(i["label"])}<span>{E(i["dates"])}</span></a></li>'
         for i in issues)
-    extra = "".join(f'<li class="x"><a{" class=on" if current == k else ""} href="{rel}{k}.html">{t}</a></li>' for k, t in (("archive", "Archive"), ("search", "Search")))
-    return f'<nav class="side"><a class="wm" href="{rel}index.html">The<br>Weekly<br>Drop</a><p>Issues</p><ul>{lis}</ul><ul class="more">{extra}</ul></nav>'
+    srch = (f'<form class="sf" action="{rel}search.html" method="get" role="search"><label class="lab" for="q">Search</label>'
+            f'<input id="q" name="q" type="search" placeholder="Jordan 4, Supreme …" autocomplete="off"></form>')
+    brand = ""
+    if brands_:
+        opts = "".join(f'<option value="{E(n)}">{E(n)}</option>' for n in brands_)
+        brand = f'<label class="lab" for="brandsel">Sort by brand</label><select id="brandsel"><option value="">All brands</option>{opts}</select>'
+    arch = f'<ul class="more"><li><a{" class=on" if current == "archive" else ""} href="{rel}archive.html">Archive</a></li></ul>'
+    return (f'<nav class="side"><a class="wm" href="{rel}index.html">The<br>Weekly<br>Drop</a>{THEME}{srch}{brand}'
+            f'<p>Issues</p><ul>{lis}</ul>{arch}</nav>')
 
 
 def mnav(issues, current, rel):
@@ -68,7 +78,7 @@ def mnav(issues, current, rel):
         for i in issues)
     lis += "".join(f'<li><a{" class=on" if current == k else ""} href="{rel}{k}.html">{t}<span>{s}</span></a></li>'
                    for k, t, s in (("archive", "Archive", "All issues"), ("search", "Search", "All releases")))
-    return f'<div class="mnav" aria-label="Issues"><ul>{lis}</ul></div>'
+    return f'<div class="mnav" aria-label="Issues"><ul><li class="tm">{THEME}</li>{lis}</ul></div>'
 
 
 def mast():
@@ -76,7 +86,7 @@ def mast():
 
 
 FOOT = '<footer>Compiled by Claude — sources linked on each item — prices &amp; dates as reported</footer>'
-MNAV_JS = "<script>(function(){var a=document.querySelector('.mnav a.on');if(a&&a.parentNode.offsetLeft>window.innerWidth/2){a.parentNode.parentNode.scrollLeft=a.parentNode.offsetLeft-14}})();</script>"
+MNAV_JS = "<script>(function(){function set(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('wd-theme',t)}catch(e){}mark()}function mark(){var t=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===t)})}document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.themeSet)})});mark()})();</script><script>(function(){var a=document.querySelector('.mnav a.on');if(a&&a.parentNode.offsetLeft>window.innerWidth/2){a.parentNode.parentNode.scrollLeft=a.parentNode.offsetLeft-14}})();</script>"
 
 
 # ---------------- issue page ----------------
@@ -87,8 +97,7 @@ def card(it, label=None):
     cat = f'<br><span class="g">{E(it["cat"])}</span>' if it.get("cat") else ""
     st = f'<br><b>{E(it["status"])}</b>' if it.get("status") else ""
     lab = f'<b>{E(label)}</b><br>' if label else ""
-    eu = it.get("eu")
-    attrs = f' data-brand="{E(brand.upper())}" data-raffle="{1 if is_raffle(it) else 0}" data-eu="{1 if eu else 0}"'
+    attrs = f' data-brand="{E(brand.upper())}"'
     return (f'<article{attrs}>{pic}<p class="cap">{lab}<b>{E(it["name"])}</b>{cat}<br>{E(it["cw"])}<br>{E(it["price"])} — {E(it["date"])}<br>{E(it["where"])}{st}</p>'
             f'<p class="why">{E(it["why"])}</p><a class="shop" href="{E(url)}" target="_blank" rel="noopener">SHOP</a></article>')
 
@@ -108,36 +117,26 @@ def area(a, total):
         body += f'<div class="part"><h5>{E(p["label"])}</h5>' + brands(p.get("brands", [])) + nothing(p.get("nothing")) + '</div>'
     body += nothing(a.get("nothing"))
     return (f'<section class="area" id="area{a["n"]}"><p class="ct">0{a["n"]} / 0{total}</p><h2>{E(a["title"])}</h2><p class="sub">{E(a["sub"])}</p><hr>'
-            f'{body}<p class="nomatch">No releases match the filter in this area.</p><p class="back"><a href="#top">BACK TO TOP</a></p></section>')
+            f'{body}<p class="nomatch">No releases from this brand in this area.</p><p class="back"><a href="#top">BACK TO TOP</a></p></section>')
 
 
 def toolbar(issue, rel):
     secs = "".join(f'<a href="#area{a["n"]}" title="{E(a["title"])}">0{a["n"]}<span> {E(a["title"])}</span></a>' for a in issue["areas"])
-    names = sorted({(it.get("brand") or "").upper() for a in issue["areas"] for it in area_items(a)} - {""})
-    opts = "".join(f'<option value="{E(n)}">{E(n)}</option>' for n in names)
-    return (f'<div class="tools" id="tools"><div class="secs">{secs}</div><div class="filters">'
-            f'<button type="button" data-f="raffle" aria-pressed="false">Raffles</button>'
-            f'<button type="button" data-f="eu" aria-pressed="false">EU</button>'
-            f'<label class="sel"><span class="vh">Brand</span><select id="brandsel"><option value="">All brands</option>{opts}</select></label>'
-            f'<a class="srch" href="{rel}search.html">Search</a></div></div>')
+    return f'<div class="tools" id="tools"><div class="secs">{secs}</div></div>'
+
+
+def brand_names(issue):
+    return sorted({(it.get("brand") or "").upper() for a in issue["areas"] for it in area_items(a)} - {""})
 
 
 FILTER_JS = """<script>(function(){
-var st={raffle:false,eu:false,brand:''};
-function run(){
- document.querySelectorAll('.area article').forEach(function(a){
-  var ok=(!st.raffle||a.dataset.raffle==='1')&&(!st.eu||a.dataset.eu==='1')&&(!st.brand||a.dataset.brand===st.brand);
-  a.hidden=!ok;});
- document.querySelectorAll('.area .brand').forEach(function(b){
-  var v=b.querySelectorAll('article:not([hidden])').length;b.hidden=v===0;b.querySelector('.n').textContent=v;});
- var on=st.raffle||st.eu||st.brand;
- document.querySelectorAll('.area').forEach(function(s){
-  var v=s.querySelectorAll('article:not([hidden])').length;s.classList.toggle('empty',on&&v===0);s.classList.toggle('filtered',!!on);});
-}
-document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
- var k=b.dataset.f;st[k]=!st[k];b.setAttribute('aria-pressed',st[k]);run();});});
-var s=document.getElementById('brandsel');if(s)s.addEventListener('change',function(){st.brand=s.value;run();});
-})();</script>"""
+var s=document.getElementById('brandsel');if(!s)return;
+s.addEventListener('change',function(){var v=s.value;
+ document.querySelectorAll('.area article').forEach(function(a){a.hidden=!!v&&a.dataset.brand!==v});
+ document.querySelectorAll('.area .brand').forEach(function(b){var n=b.querySelectorAll('article:not([hidden])').length;b.hidden=n===0;b.querySelector('.n').textContent=n});
+ document.querySelectorAll('.area').forEach(function(x){var n=x.querySelectorAll('article:not([hidden])').length;x.classList.toggle('empty',!!v&&n===0);x.classList.toggle('filtered',!!v)});
+ if(v){var f=document.querySelector('.area article:not([hidden])');if(f)f.closest('.area').scrollIntoView({behavior:'smooth'})}
+});})();</script>"""
 
 
 def page(issue, issues):
@@ -150,7 +149,7 @@ def page(issue, issues):
         for c in issue["coming"])
     img = issue["top"][0].get("img") if issue["top"] else None
     return (head(f'The Weekly Drop — Issue {issue["label"]} ({issue["dates"]})', issue["intro"], img, "../")
-            + nav(issues, issue["id"], "../") +
+            + nav(issues, issue["id"], "../", brand_names(issue)) +
             f'''<div class="wrap"><main id="top">
 <div class="bar"><span>ISSUE {E(issue["label"])}</span><span>{E(issue["dates"])}</span><span>{count(issue)} RELEASES</span></div>
 {mast()}{mnav(issues, issue["id"], "../")}
@@ -194,14 +193,14 @@ def search_index(issues):
                 rows.append((i, a["title"], it))
     return [dict(n=it["name"], b=it.get("brand", ""), c=it.get("cw", ""), p=it.get("price", ""), d=it.get("date", ""),
                  w=it.get("where", ""), s=it.get("status", ""), u=it["url"], m=it.get("img", ""), a=area_,
-                 i=i["id"], l=i["label"], r=1 if is_raffle(it) else 0) for i, area_, it in rows]
+                 i=i["id"], l=i["label"]) for i, area_, it in rows]
 
 
 SEARCH_JS = """<script>(function(){
-var data=[],q=document.getElementById('q'),out=document.getElementById('res'),info=document.getElementById('info');
+var data=[],q=document.getElementById('q'),qm=document.getElementById('qm'),out=document.getElementById('res'),info=document.getElementById('info');
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function show(){
- var t=q.value.trim().toLowerCase();
+ var t=(this&&this.value!==undefined?this.value:q.value).trim().toLowerCase();if(this===qm)q.value=qm.value;else qm.value=q.value;
  if(t.length<2){out.innerHTML='';info.textContent=data.length+' releases across all issues. Type at least 2 letters.';return}
  var w=t.split(/\\s+/),hit=data.filter(function(r){var h=(r.n+' '+r.b+' '+r.c+' '+r.w+' '+r.s+' '+r.a).toLowerCase();return w.every(function(x){return h.indexOf(x)>-1})});
  info.textContent=hit.length+' result'+(hit.length===1?'':'s');
@@ -209,17 +208,17 @@ function show(){
   '<p class="cap"><b>'+esc(r.n)+'</b><br>'+esc(r.c)+'<br>'+esc(r.p)+' — '+esc(r.d)+'<br>'+esc(r.w)+(r.s?'<br><b>'+esc(r.s)+'</b>':'')+'</p>'+
   '<p class="why"><a href="issues/'+esc(r.i)+'.html">Issue '+esc(r.l)+'</a> · '+esc(r.a)+'</p><a class="shop" href="'+esc(r.u)+'" target="_blank" rel="noopener">SHOP</a></article>'}).join('');
 }
-fetch('search.json').then(function(r){return r.json()}).then(function(d){data=d;var u=new URLSearchParams(location.search).get('q');if(u)q.value=u;show()})
+fetch('search.json').then(function(r){return r.json()}).then(function(d){data=d;var u=new URLSearchParams(location.search).get('q');if(u){q.value=u;qm.value=u}show.call(q)})
  .catch(function(){info.textContent='Search index could not be loaded.'});
-q.addEventListener('input',show);q.focus();
+q.form.addEventListener('submit',function(e){e.preventDefault()});q.addEventListener('input',show);qm.addEventListener('input',show);(innerWidth>800?q:qm).focus();
 })();</script>"""
 
 
 def search(issues):
     return (head("The Weekly Drop — Search", "Search every release in The Weekly Drop.", None, "") + nav(issues, "search", "") +
             f'<div class="wrap"><main id="top"><div class="bar"><span>SEARCH</span><span>ALL ISSUES</span><span>&nbsp;</span></div>{mast()}{mnav(issues, "search", "")}'
-            f'<h2 class="pt">Search</h2><hr><label class="vh" for="q">Search releases</label>'
-            f'<input id="q" type="search" placeholder="e.g. Jordan 4, raffle, Supreme" autocomplete="off"><p class="none" id="info">Loading…</p>'
+            f'<h2 class="pt">Search</h2><hr><label class="vh" for="qm">Search releases</label>'
+            f'<input id="qm" class="mq" type="search" placeholder="Jordan 4, Supreme …" autocomplete="off"><p class="none" id="info">Loading…</p>'
             f'<div class="grid" id="res"></div>{FOOT}</main></div>{MNAV_JS}{SEARCH_JS}</body></html>')
 
 
