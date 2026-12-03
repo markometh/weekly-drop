@@ -4,7 +4,7 @@
 Usage:
   python3 build.py                 # rebuild every page from data/*.json
   python3 build.py --email ID      # also write email-ID.html (teaser, no images) to stdout path
-Each issue is one JSON file in data/ (see data/test.json for the shape).
+Each issue is one JSON file in data/ (see docs/example-issue.json for the shape).
 Issues are listed newest first by their "order" number; index.html opens the newest one.
 """
 import json, glob, os, sys, html
@@ -167,6 +167,14 @@ def email(issue):
 
 def main():
     issues = load()
+    if not issues:
+        open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(
+            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>The Weekly Drop</title><link rel="stylesheet" href="assets/style.css"></head><body><main style="margin:0 auto">'
+            '<div class="mast"><h1>The Weekly Drop</h1><p>FOOTWEAR &amp; STREETWEAR</p></div>'
+            '<p class="intro">Issue 01 arrives Monday, 7 December 2026.</p></main></body></html>')
+        print("no issues yet")
+        return
     os.makedirs(os.path.join(ROOT, "issues"), exist_ok=True)
     for i in issues:
         open(os.path.join(ROOT, "issues", f"{i['id']}.html"), "w", encoding="utf-8").write(page(i, issues))
