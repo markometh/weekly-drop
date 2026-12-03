@@ -68,6 +68,13 @@ def nav(issues, current, prefix):
     return f'<nav><a class="wm" href="{prefix}../index.html">The<br>Weekly<br>Drop</a><p>Issues</p><ul>{lis}</ul></nav>'
 
 
+def mnav(issues, current):
+    lis = "".join(
+        f'<li><a{" class=on aria-current=page" if i["id"] == current else ""} href="{E(i["id"])}.html">Issue {E(i["label"])}<span>{E(i["dates"])}</span></a></li>'
+        for i in issues)
+    return f'<div class="mnav" aria-label="Issues"><ul>{lis}</ul></div>'
+
+
 def page(issue, issues):
     total = len(issue["areas"])
     top = "".join(card(it, it.get("label")) for it in issue["top"])
@@ -83,11 +90,13 @@ def page(issue, issues):
 <main id="top">
 <div class="bar"><span>ISSUE {E(issue["label"])}</span><span>{E(issue["dates"])}</span><span>{count(issue)} RELEASES</span></div>
 <div class="mast"><h1>The Weekly Drop</h1><p>FOOTWEAR &amp; STREETWEAR</p></div>
+{mnav(issues, issue["id"])}
 <p class="intro">{E(issue["intro"])}</p>
 <div class="grid">{top}</div>
 <ul class="index">{idx}</ul>
 {"".join(area(a, total) for a in issue["areas"])}
 <section><h2>Coming up</h2><table>{coming}</table></section>
+<script>(function(){{var a=document.querySelector('.mnav a.on');if(a&&a.parentNode.offsetLeft>window.innerWidth/2){{a.parentNode.parentNode.scrollLeft=a.parentNode.offsetLeft-14}}}})();</script>
 <footer>Compiled by Claude — sources linked on each item — prices &amp; dates as reported</footer>
 </main></body></html>'''
 
