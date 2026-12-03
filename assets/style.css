@@ -99,7 +99,7 @@ footer{text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:
  nav.side .wm{font-size:26px;line-height:25px}.theme button,nav.side .lab,nav.side input,nav.side select{font-size:14px}}
 
 /* mobile */
-.mnav{display:none}
+.mnav,.mtop,#bm{display:none}
 @media(max-width:800px){
 nav.side{display:none}.wrap{margin-left:0}
 main{padding:0 14px 60px}
@@ -113,9 +113,10 @@ main{padding:0 14px 60px}
 .mnav li:first-child a{padding-left:0}
 .mnav a span{display:block;color:var(--mute);font-size:9px;margin-top:2px}
 .mnav a.on{font-weight:700}.mnav a.on span{font-weight:400}
-.mnav li.tm{display:flex;align-items:center;padding-right:14px}
-.mnav .theme{margin:0}.mnav .theme button{padding:6px 10px;font-size:9px}
-#qm{display:block}
+.mtop{display:flex;justify-content:flex-end;padding:10px 0 8px}
+.mtop .theme{margin:0;width:auto}.mtop .theme button{padding:5px 12px;font-size:9px;flex:none}
+#qm,#bm{display:block}
+#bm{width:100%;margin-top:10px;font:inherit;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:0;padding:10px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 10px) 50%;background-size:4px 4px;background-repeat:no-repeat}
 .intro{margin-bottom:28px}
 .grid{gap:6px}
 .cap,.why,.shop{font-size:9px;line-height:12px;letter-spacing:.1px}

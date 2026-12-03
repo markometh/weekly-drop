@@ -78,7 +78,11 @@ def mnav(issues, current, rel):
         for i in issues)
     lis += "".join(f'<li><a{" class=on" if current == k else ""} href="{rel}{k}.html">{t}<span>{s}</span></a></li>'
                    for k, t, s in (("archive", "Archive", "All issues"), ("search", "Search", "All releases")))
-    return f'<div class="mnav" aria-label="Issues"><ul><li class="tm">{THEME}</li>{lis}</ul></div>'
+    return f'<div class="mnav" aria-label="Issues"><ul>{lis}</ul></div>'
+
+
+def mtop():
+    return f'<div class="mtop">{THEME}</div>'
 
 
 def mast():
@@ -150,7 +154,7 @@ def page(issue, issues):
     img = issue["top"][0].get("img") if issue["top"] else None
     return (head(f'The Weekly Drop — Issue {issue["label"]} ({issue["dates"]})', issue["intro"], img, "../")
             + nav(issues, issue["id"], "../", brand_names(issue)) +
-            f'''<div class="wrap"><main id="top">
+            f'''<div class="wrap"><main id="top">{mtop()}
 <div class="bar"><span>ISSUE {E(issue["label"])}</span><span>{E(issue["dates"])}</span><span>{count(issue)} RELEASES</span></div>
 {mast()}{mnav(issues, issue["id"], "../")}
 <p class="intro">{E(issue["intro"])}</p>
@@ -179,7 +183,7 @@ def archive(issues):
         tiles += (f'<article><a class="pic" href="issues/{E(i["id"])}.html">{pic}</a><p class="cap"><b>Issue {E(i["label"])}</b><br>{E(i["dates"])}<br>{count(i)} releases</p>'
                   f'<p class="why">{E(i["intro"])}</p><a class="shop" href="issues/{E(i["id"])}.html">READ ISSUE</a></article>')
     return (head("The Weekly Drop — Archive", "Every issue of The Weekly Drop.", None, "") + nav(issues, "archive", "") +
-            f'<div class="wrap"><main id="top"><div class="bar"><span>ARCHIVE</span><span>{len(issues)} ISSUES</span><span>&nbsp;</span></div>{mast()}{mnav(issues, "archive", "")}'
+            f'<div class="wrap"><main id="top">{mtop()}<div class="bar"><span>ARCHIVE</span><span>{len(issues)} ISSUES</span><span>&nbsp;</span></div>{mast()}{mnav(issues, "archive", "")}'
             f'<h2 class="pt">Archive</h2><hr><div class="grid">{tiles}</div>{FOOT}</main></div>{MNAV_JS}</body></html>')
 
 
@@ -197,12 +201,13 @@ def search_index(issues):
 
 
 SEARCH_JS = """<script>(function(){
-var data=[],q=document.getElementById('q'),qm=document.getElementById('qm'),out=document.getElementById('res'),info=document.getElementById('info');
+var data=[],q=document.getElementById('q'),qm=document.getElementById('qm'),bm=document.getElementById('bm'),out=document.getElementById('res'),info=document.getElementById('info');
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function show(){
  var t=(this&&this.value!==undefined?this.value:q.value).trim().toLowerCase();if(this===qm)q.value=qm.value;else qm.value=q.value;
- if(t.length<2){out.innerHTML='';info.textContent=data.length+' releases across all issues. Type at least 2 letters.';return}
- var w=t.split(/\\s+/),hit=data.filter(function(r){var h=(r.n+' '+r.b+' '+r.c+' '+r.w+' '+r.s+' '+r.a).toLowerCase();return w.every(function(x){return h.indexOf(x)>-1})});
+ var br=bm?bm.value:'';
+ if(t.length<2&&!br){out.innerHTML='';info.textContent=data.length+' releases across all issues. Type at least 2 letters or pick a brand.';return}
+ var w=t.length<2?[]:t.split(/\\s+/),hit=data.filter(function(r){var h=(r.n+' '+r.b+' '+r.c+' '+r.w+' '+r.s+' '+r.a).toLowerCase();return (!br||String(r.b).toUpperCase()===br)&&w.every(function(x){return h.indexOf(x)>-1})});
  info.textContent=hit.length+' result'+(hit.length===1?'':'s');
  out.innerHTML=hit.slice(0,90).map(function(r){return '<article><a class="pic" href="'+esc(r.u)+'" target="_blank" rel="noopener"><span>'+esc(r.b)+'</span>'+(r.m?'<img src="'+esc(r.m)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</a>'+
   '<p class="cap"><b>'+esc(r.n)+'</b><br>'+esc(r.c)+'<br>'+esc(r.p)+' — '+esc(r.d)+'<br>'+esc(r.w)+(r.s?'<br><b>'+esc(r.s)+'</b>':'')+'</p>'+
@@ -210,15 +215,21 @@ function show(){
 }
 fetch('search.json').then(function(r){return r.json()}).then(function(d){data=d;var u=new URLSearchParams(location.search).get('q');if(u){q.value=u;qm.value=u}show.call(q)})
  .catch(function(){info.textContent='Search index could not be loaded.'});
-q.form.addEventListener('submit',function(e){e.preventDefault()});q.addEventListener('input',show);qm.addEventListener('input',show);(innerWidth>800?q:qm).focus();
+q.form.addEventListener('submit',function(e){e.preventDefault()});q.addEventListener('input',show);qm.addEventListener('input',show);bm.addEventListener('change',function(){show.call(qm)});(innerWidth>800?q:qm).focus();
 })();</script>"""
+
+
+def all_brands(issues):
+    return sorted({(it.get("brand") or "").upper() for i in issues for it in i["top"] + [x for a in i["areas"] for x in area_items(a)]} - {""})
 
 
 def search(issues):
     return (head("The Weekly Drop — Search", "Search every release in The Weekly Drop.", None, "") + nav(issues, "search", "") +
-            f'<div class="wrap"><main id="top"><div class="bar"><span>SEARCH</span><span>ALL ISSUES</span><span>&nbsp;</span></div>{mast()}{mnav(issues, "search", "")}'
+            f'<div class="wrap"><main id="top">{mtop()}<div class="bar"><span>SEARCH</span><span>ALL ISSUES</span><span>&nbsp;</span></div>{mast()}{mnav(issues, "search", "")}'
             f'<h2 class="pt">Search</h2><hr><label class="vh" for="qm">Search releases</label>'
-            f'<input id="qm" class="mq" type="search" placeholder="Jordan 4, Supreme …" autocomplete="off"><p class="none" id="info">Loading…</p>'
+            f'<input id="qm" class="mq" type="search" placeholder="Jordan 4, Supreme …" autocomplete="off">'
+            f'<label class="vh" for="bm">Sort by brand</label><select id="bm" class="mq"><option value="">All brands</option>{"".join(f"<option>{E(n)}</option>" for n in all_brands(issues))}</select>'
+            f'<p class="none" id="info">Loading…</p>'
             f'<div class="grid" id="res"></div>{FOOT}</main></div>{MNAV_JS}{SEARCH_JS}</body></html>')
 
 
