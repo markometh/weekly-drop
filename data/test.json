@@ -1,0 +1,273 @@
+{
+ "id": "test",
+ "label": "TEST",
+ "order": 0,
+ "dates": "30.11—06.12.2026",
+ "intro": "TEST ISSUE — everything below is made up to check the website, the images and the teaser mail.",
+ "top": [
+  {
+   "brand": "NORDLICHT",
+   "name": "Nordlicht Runner 1 \"Polar\"",
+   "cw": "White / Ice Grey",
+   "price": "€180",
+   "date": "01.12",
+   "where": "Test store A, Test store B",
+   "why": "Made-up hero item to check the Top 3 row.",
+   "url": "https://example.com/test",
+   "img": "https://picsum.photos/seed/wd1/800/1000",
+   "label": "1 / NORDLICHT"
+  },
+  {
+   "brand": "KOMET",
+   "name": "Komet × Atelier Test \"Night\"",
+   "cw": "Black / Silver",
+   "price": "€220",
+   "date": "02.12",
+   "where": "Raffle at Test store C",
+   "why": "Made-up collab to check captions and links.",
+   "url": "https://example.com/test",
+   "img": "https://picsum.photos/seed/wd2/800/1000",
+   "status": "RAFFLE",
+   "label": "2 / KOMET × ATELIER TEST"
+  },
+  {
+   "brand": "STUDIO GRAU",
+   "name": "Studio Grau Low \"Stone\"",
+   "cw": "Stone / Off White",
+   "price": "€260",
+   "date": "03.12",
+   "where": "studiograu.example",
+   "why": "Made-up premium item to check the third column.",
+   "url": "https://example.com/test",
+   "img": "https://picsum.photos/seed/wd3/800/1000",
+   "label": "3 / STUDIO GRAU"
+  }
+ ],
+ "areas": [
+  {
+   "n": 1,
+   "title": "Regular releases",
+   "sub": "the sports brands' general releases, retros, basketball & court",
+   "brands": [
+    {
+     "name": "NORDLICHT",
+     "items": [
+      {
+       "brand": "NORDLICHT",
+       "name": "Nordlicht Court 2",
+       "cw": "White / Green",
+       "price": "€120",
+       "date": "30.11",
+       "where": "Test retailers",
+       "why": "Test item one of three.",
+       "url": "https://example.com/test",
+       "img": "https://picsum.photos/seed/wd4/800/1000"
+      },
+      {
+       "brand": "NORDLICHT",
+       "name": "Nordlicht Trail 7",
+       "cw": "Olive / Black",
+       "price": "€150",
+       "date": "01.12",
+       "where": "Test retailers",
+       "why": "Test item two of three.",
+       "url": "https://example.com/test",
+       "img": "https://picsum.photos/seed/wd5/800/1000"
+      },
+      {
+       "brand": "NORDLICHT",
+       "name": "Nordlicht Classic 85",
+       "cw": "Cream / Navy",
+       "price": "€110",
+       "date": "04.12",
+       "where": "Test retailers",
+       "why": "Test item three of three.",
+       "url": "https://example.com/test",
+       "img": "https://picsum.photos/seed/wd6/800/1000"
+      }
+     ]
+    },
+    {
+     "name": "KOMET",
+     "items": [
+      {
+       "brand": "KOMET",
+       "name": "Komet Hoop 3",
+       "cw": "Red / White",
+       "price": "€140",
+       "date": "05.12",
+       "where": "Test retailers",
+       "why": "A brand with a single item — should sit left in the 3-column grid.",
+       "url": "https://example.com/test",
+       "img": "https://picsum.photos/seed/wd7/800/1000"
+      }
+     ]
+    }
+   ],
+   "nothing": "Test Brand X, Test Brand Y"
+  },
+  {
+   "n": 2,
+   "title": "Collabs, limited & hype",
+   "sub": "collaborations, raffles, premium lines from the sports brands",
+   "brands": [
+    {
+     "name": "KOMET",
+     "items": [
+      {
+       "brand": "KOMET",
+       "name": "Komet × Test Boutique 90",
+       "cw": "Sand / Brown",
+       "price": "€200",
+       "date": "03.12",
+       "where": "Raffle at Test Boutique",
+       "why": "Two items — should fill two of three columns.",
+       "url": "https://example.com/test",
+       "img": "https://picsum.photos/seed/wd8/800/1000",
+       "status": "RAFFLE"
+      },
+      {
+       "brand": "KOMET",
+       "name": "Komet Made in Test 990",
+       "cw": "Grey",
+       "price": "€230",
+       "date": "04.12",
+       "where": "Test store A",
+       "why": "Second item of two.",
+       "url": "https://example.com/test",
+       "img": "https://picsum.photos/seed/wd9/800/1000",
+       "status": "SOLD OUT"
+      }
+     ]
+    }
+   ],
+   "nothing": "Test Brand X, Nordlicht"
+  },
+  {
+   "n": 3,
+   "title": "Premium sneakers & shoes",
+   "sub": "3A Labels — 3B Customizers — 3C Tastemakers",
+   "parts": [
+    {
+     "label": "3A — Premium labels & boutique labels",
+     "brands": [
+      {
+       "name": "STUDIO GRAU",
+       "items": [
+        {
+         "brand": "STUDIO GRAU",
+         "name": "Studio Grau Derby Trainer",
+         "cw": "Black leather",
+         "price": "€320",
+         "date": "02.12",
+         "where": "studiograu.example",
+         "why": "Test premium item.",
+         "url": "https://example.com/test",
+         "img": "https://picsum.photos/seed/wd10/800/1000"
+        }
+       ]
+      }
+     ],
+     "nothing": "Test Label Z"
+    },
+    {
+     "label": "3B — Customizers & DIY studios",
+     "brands": [],
+     "nothing": "Test Studio 1, Test Studio 2"
+    },
+    {
+     "label": "3C — Tastemakers, media & curators",
+     "brands": [],
+     "nothing": "Test Platform 1"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Streetwear",
+   "sub": "apparel, accessories, home & shoes",
+   "brands": [
+    {
+     "name": "HAFEN",
+     "items": [
+      {
+       "brand": "HAFEN",
+       "name": "Hafen Rain Jacket",
+       "cw": "Navy",
+       "price": "€240",
+       "date": "03.12",
+       "where": "hafen.example",
+       "why": "Test apparel item.",
+       "url": "https://example.com/test",
+       "img": "https://picsum.photos/seed/wd11/800/1000",
+       "cat": "APPAREL"
+      },
+      {
+       "brand": "HAFEN",
+       "name": "Hafen Wool Beanie",
+       "cw": "Black",
+       "price": "€45",
+       "date": "03.12",
+       "where": "hafen.example",
+       "why": "Test accessory item.",
+       "url": "https://example.com/test",
+       "img": "https://picsum.photos/seed/wd12/800/1000",
+       "cat": "ACCESSORY"
+      },
+      {
+       "brand": "HAFEN",
+       "name": "Hafen Ceramic Mug",
+       "cw": "White",
+       "price": "€30",
+       "date": "03.12",
+       "where": "hafen.example",
+       "why": "Test home item.",
+       "url": "https://example.com/test",
+       "img": "https://picsum.photos/seed/wd13/800/1000",
+       "cat": "HOME"
+      }
+     ]
+    }
+   ],
+   "nothing": "Test Streetwear A, Test Streetwear B"
+  }
+ ],
+ "coming": [
+  {
+   "cat": "Regular",
+   "rows": [
+    {
+     "day": "MON 07",
+     "text": "Nordlicht Runner 2 — €190 — Test retailers",
+     "url": "https://example.com/test"
+    }
+   ]
+  },
+  {
+   "cat": "Collabs & limited",
+   "rows": [
+    {
+     "day": "THU 10",
+     "text": "Komet × Test Store \"Snow\" — €210 — raffle",
+     "url": "https://example.com/test"
+    }
+   ]
+  },
+  {
+   "cat": "Streetwear",
+   "rows": [
+    {
+     "day": "FRI 11",
+     "text": "Hafen Winter drop 2 — hafen.example",
+     "url": "https://example.com/test"
+    }
+   ]
+  }
+ ],
+ "teaser": {
+  "1": "Nordlicht Court 2, Komet Hoop 3",
+  "2": "Komet × Test Boutique 90",
+  "3": "Studio Grau Derby Trainer",
+  "4": "Hafen Rain Jacket, Hafen Ceramic Mug"
+ }
+}
