@@ -57,7 +57,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .index a{display:flex;justify-content:space-between;padding:10px 0;text-decoration:none;text-transform:uppercase;letter-spacing:.5px}
 .index a span{color:var(--mute)}.index a:hover{text-decoration:underline}
 
-/* sticky toolbar: sections + filters */
+/* sticky section bar */
 .tools{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--ink);margin-top:48px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;text-transform:uppercase;font-size:10px;letter-spacing:.5px}
 .secs{display:flex;align-items:center;gap:14px;flex:none}
 .secs a{text-decoration:none;padding:6px 8px 6px 0}.secs a:hover{text-decoration:underline}
