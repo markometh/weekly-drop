@@ -1,0 +1,774 @@
+{
+ "id": "01",
+ "label": "01",
+ "order": 1,
+ "dates": "30.11—06.12.2026",
+ "intro": "Art Basel week: SoleFly's Jordan 5 and ALD's Horween 993 led the sneakers, Supreme finally sold Virgil's Pan-African Box Logo.",
+ "top": [
+  {
+   "brand": "AIR JORDAN",
+   "name": "SoleFly × Air Jordan 5 Retro OG SP",
+   "cw": "Black / Aurora Green-Anthracite (IU0734-001)",
+   "price": "€224.99",
+   "date": "05.12",
+   "where": "SNKRS draw + SoleFly; EU raffles/launches at BSTN, solebox, 43einhalb, Overkill, AFEW, asphaltgold, Footshop, Patta, SNS, Footpatrol",
+   "why": "The Miami boutique's first Jordan 5, dark with aurora-green hits plus a matching apparel capsule — the most-covered collab of the week, with resale already above retail per Sole Retriever.",
+   "url": "https://www.soleretriever.com/news/articles/solefly-air-jordan-5-retro-og-black-aurora-green-official-images",
+   "img": "https://images.soleretriever.com/blog/1127e2afcc0d04f4aa4f93c91edbe26fc4c9f36f-1240x760.png?rect=0,55,1240,651&w=1200&h=630&fit=fill&auto=format",
+   "status": "RAFFLE",
+   "label": "1 / AIR JORDAN × SOLEFLY",
+   "eu": true,
+   "raffle": true
+  },
+  {
+   "brand": "NEW BALANCE",
+   "name": "Aimé Leon Dore × New Balance 993 Made in USA \"Horween Leather\" Pack",
+   "cw": "2 colourways, full Horween leather upper",
+   "price": "$400",
+   "date": "04.12",
+   "where": "Aimé Leon Dore stores + aimeleondore.com; EU stock not confirmed",
+   "why": "Reported as the first 993 with a full leather upper — Horween at that — and the most premium collab of the week; ALD drops typically sell out fast.",
+   "url": "https://www.soleretriever.com/news/articles/aime-leon-dore-new-balance-993-made-in-usa-horween-leather-pack-release-date-december-2026",
+   "img": "https://images.soleretriever.com/blog/e142ad4e7bd74a4108e982a05219f48e4aa2e582-1240x760.png?rect=0,55,1240,651&w=1200&h=630&fit=fill&auto=format",
+   "label": "2 / NEW BALANCE × AIMÉ LEON DORE",
+   "eu": false,
+   "raffle": false
+  },
+  {
+   "brand": "SUPREME",
+   "name": "Supreme × Virgil Abloh Foundation Pan-African Flag Box Logo Sweatshirt",
+   "cw": "Red / Black / Green (FW26 Week 16)",
+   "price": "Price not published",
+   "date": "03.12",
+   "where": "Supreme webstore + stores, US/UK/EU same day (12:00 CET EU webstore); Japan 05.12",
+   "why": "Virgil's red-black-green Box Logo, first shown at his 2019 MCA Chicago show, finally went on sale — made with his foundation and the most-wanted Box Logo of the season.",
+   "url": "https://hypebeast.com/2026/12/supreme-virgil-abloh-foundation-release-rare-pan-african-box-logo-sweatshirt-info",
+   "cat": "APPAREL",
+   "label": "3 / SUPREME × VIRGIL ABLOH FOUNDATION",
+   "eu": true,
+   "raffle": false
+  }
+ ],
+ "areas": [
+  {
+   "n": 1,
+   "title": "Regular releases",
+   "sub": "the sports brands' general releases, retros, basketball & court",
+   "brands": [
+    {
+     "name": "ADIDAS",
+     "items": [
+      {
+       "brand": "ADIDAS",
+       "name": "Anthony Edwards 3 \"Polarized\"",
+       "cw": "White / Black, chrome iridescent heel, Pure Orange hits (KZ5895)",
+       "price": "$130",
+       "date": "04.12",
+       "where": "adidas.com + select retailers; EU availability not confirmed",
+       "why": "The non-Marvel inline colourway of Ant's third signature shoe — the version most people can actually buy this week.",
+       "url": "https://justfreshkicks.com/?p=248950",
+       "img": "https://justfreshkicks.com/wp-content/uploads/2026/11/adidas-anthony-edwards-3-polarized-kz5895-medial-1.webp",
+       "eu": false,
+       "raffle": false
+      },
+      {
+       "brand": "ADIDAS",
+       "name": "Samba OG \"Miami\"",
+       "cw": "Baby blue / pink, embossed palm-tree suede",
+       "price": "$110",
+       "date": "05.12",
+       "where": "Foot Locker online + Foot Locker Wynwood (Miami) — US only",
+       "why": "A Miami-themed Samba timed to Art Basel weekend; the week's main Samba drop, but a Foot Locker exclusive.",
+       "url": "https://www.soleretriever.com/news/articles/where-to-buy-the-adidas-samba-miami-release-date-december-2026",
+       "img": "https://images.soleretriever.com/blog/97d181cee8aab518e6560e602059ba856849d15b-1240x760.png?rect=0,55,1240,651&w=1200&h=630&fit=fill&auto=format",
+       "status": "US ONLY",
+       "eu": false,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "NIKE",
+     "items": [
+      {
+       "brand": "NIKE",
+       "name": "Goadome Low Foam",
+       "cw": "Black / Black / Dark Smoke Grey (IV7693-001)",
+       "price": "$200",
+       "date": "03.12",
+       "where": "SNKRS (FCFS) + ~24 retailers incl. Asphaltgold and Afew",
+       "why": "A low-cut Goadome built on Foamposite tech — the all-black pair is the most wearable version of one of Nike's strangest 2026 hybrids.",
+       "url": "https://justfreshkicks.com/?p=248932",
+       "img": "https://justfreshkicks.com/wp-content/uploads/2026/11/nike-goadome-low-foam-black-iv7693-001.jpg",
+       "eu": true,
+       "raffle": false
+      },
+      {
+       "brand": "NIKE",
+       "name": "Air Bakin \"Black\"",
+       "cw": "Black / White (IQ5365-001)",
+       "price": "$170",
+       "date": "03.12",
+       "where": "SNKRS + select retailers; EU availability not confirmed",
+       "why": "Nike keeps reviving the '90s Penny-era Air Bakin; this black/white OG is the most classic pair yet.",
+       "url": "https://sneakernews.com/2026/11/13/nike-air-bakin-black-iq5365-001/",
+       "img": "https://justfreshkicks.com/wp-content/uploads/2026/07/nike-air-bakin-black-white-IQ5365-001-1.webp",
+       "eu": false,
+       "raffle": false
+      },
+      {
+       "brand": "NIKE",
+       "name": "Basketball Christmas 2026 — KD 19, LeBron 24, Sabrina 4",
+       "cw": "KD 19 Electric Green/Bright Crimson; LeBron 24 green \"Nice\"; Sabrina 4 red \"Naughty\"",
+       "price": "$160–200",
+       "date": "04.12",
+       "where": "Nike.com + select retailers; KD 19 listed on EU Nike sites",
+       "why": "Nike's yearly Christmas hoops pack is split into \"Naughty\" (red) and \"Nice\" (green) this year; these three opened it, the rest follows 18.12.",
+       "url": "https://houseofheat.co/nike/nike-basketball-12-25-label-christmas-2026-collection",
+       "img": "https://justfreshkicks.com/wp-content/uploads/2026/11/nike-kd-19-christmas-io8107-300-pair-1.webp",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "AIR JORDAN",
+     "items": [
+      {
+       "brand": "AIR JORDAN",
+       "name": "Air Jordan 10 Retro OG \"Sacramento\"",
+       "cw": "Black / Dark Concord-Metallic Silver (HJ6779-002)",
+       "price": "$215",
+       "date": "05.12",
+       "where": "SNKRS + select retailers; listed on SNKRS GB, EU stores not confirmed",
+       "why": "First-ever retro of the 1995 City Series colourway — black leather with Kings purple; Jordan's main GR of the week.",
+       "url": "https://sneakernews.com/2026/12/04/air-jordan-10-sacramento-store-list/",
+       "img": "https://sneakerbardetroit.com/wp-content/uploads/2026/11/air-jordan-10-sacramento-hj6779-002-release-date.webp",
+       "eu": false,
+       "raffle": false
+      },
+      {
+       "brand": "AIR JORDAN",
+       "name": "Jordan Tatum 5 \"Sunset\"",
+       "cw": "Black / Clementine / Amarillo / Infrared 23 (IO1746-002)",
+       "price": "$135",
+       "date": "03.12",
+       "where": "Nike, Foot Locker, Champs + ~13 retailers (FCFS); US-focused",
+       "why": "A sunset-gradient take on Jayson Tatum's new signature shoe — the cheapest Jordan hoops option of the week.",
+       "url": "https://justfreshkicks.com/?p=242825",
+       "img": "https://justfreshkicks.com/wp-content/uploads/2026/10/jordan-tatum-5-sunset-io1746-002.jpg",
+       "eu": false,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "NEW BALANCE",
+     "items": [
+      {
+       "brand": "NEW BALANCE",
+       "name": "1890T",
+       "cw": "Black / Metallic Silver (U18902DA); also Black / Magnet",
+       "price": "$180",
+       "date": "03.12",
+       "where": "New Balance + END. (FCFS) + ~8 retailers; EU via END.",
+       "why": "A lifestyle spin-off of the hybrid 1890 with armour-like 3D overlays — NB's 2000s-runner wave keeps rolling.",
+       "url": "https://justfreshkicks.com/?p=248149",
+       "img": "https://justfreshkicks.com/wp-content/uploads/2026/11/new-balance-1890t-black-metallic-silver-u18902da-pair-1.webp",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "PUMA",
+     "items": [
+      {
+       "brand": "PUMA",
+       "name": "Hali 2 \"Thermal Vision\"",
+       "cw": "Blue / yellow mesh, yellow-to-red gradient midsole, icy outsole",
+       "price": "$130",
+       "date": "04.12",
+       "where": "PUMA.com, Foot Locker, Champs, DICK'S; EU launch not confirmed",
+       "why": "Debut of Tyrese Haliburton's second signature shoe, designed by Salehe Bembury, in a loud heat-map colourway.",
+       "url": "https://houseofheat.co/puma/puma-hali-2-thermal-vision-314855-release-details",
+       "img": "https://sneakerbardetroit.com/wp-content/uploads/2026/10/puma-hali-2-thermal-vision-release-date.webp",
+       "eu": false,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "VANS",
+     "items": [
+      {
+       "brand": "VANS",
+       "name": "Old Skool 36 \"Pearlized\"",
+       "cw": "Pearlized Black / Marshmallow White (VN000ZB8BPR)",
+       "price": "$130",
+       "date": "03.12",
+       "where": "Vans.com + select retailers; Pearlized range on Vans EU sites",
+       "why": "The pearlescent leather Old Skool has gone viral; the black pair is the easiest one to wear.",
+       "url": "https://houseofheat.co/vans/old-skool-36-pearlized-black-white-vn000zb8bpr",
+       "img": "https://cdn.sanity.io/images/pu5wtzfc/production/fa4f6c637e0075ca32b7797d44274e4c5ec66963-2000x1250.png?rect=0,100,2000,1050&w=1200&h=630",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    }
+   ],
+   "nothing": "ASICS, HOKA, Saucony, On, Salomon, Reebok, Converse, Under Armour, Li-Ning, Anta"
+  },
+  {
+   "n": 2,
+   "title": "Collabs, limited & hype",
+   "sub": "collaborations, raffles, premium lines from the sports brands",
+   "brands": [
+    {
+     "name": "ADIDAS",
+     "items": [
+      {
+       "brand": "ADIDAS",
+       "name": "Marvel × adidas AE 3 \"Avengers: Doomsday\" Pack",
+       "cw": "Ant-Man, Dr. Doom, Fantastic Four (Solar Blue, 1,000 pairs)",
+       "price": "$150",
+       "date": "04.12",
+       "where": "Foot Locker — US only; Fantastic Four pair only for buyers of both other pairs",
+       "why": "Anthony Edwards' signature shoe tied to the Marvel film; the locked 1,000-pair Fantastic Four pair is already trading well above retail per Sole Retriever.",
+       "url": "https://www.soleretriever.com/news/articles/marvel-x-adidas-ae-3-avengers-pack",
+       "img": "https://images.soleretriever.com/blog/66b9862900bd6b0c8f49804495beb298d70ecd46-1240x760.png?rect=0,55,1240,651&w=1200&h=630&fit=fill&auto=format",
+       "status": "US ONLY · 1,000 PAIRS (FF)",
+       "eu": false,
+       "raffle": false
+      },
+      {
+       "brand": "ADIDAS",
+       "name": "STARCOW × adidas Consortium ZX Pack",
+       "cw": "ZX 8000 \"Collegiate Green\" (LA5294) + ZX 600 \"Granite Yellow\" (LA3461)",
+       "price": "€160–170",
+       "date": "05.12",
+       "where": "starcowparis.com (ships within EU) + STARCOW Paris store, FCFS",
+       "why": "The Paris boutique marks 30 years with two Torsion-era ZX models — the week's most accessible adidas collab for German readers.",
+       "url": "https://sneakerbardetroit.com/starcow-adidas-consortium-zx-pack/",
+       "img": "https://sneakerbardetroit.com/wp-content/uploads/2026/12/starcow-adidas-consortium-zx-pack.jpg",
+       "eu": true,
+       "raffle": false
+      },
+      {
+       "brand": "ADIDAS",
+       "name": "Pharrell × adidas Adistar Jellyfish V2 debut + \"Dark Brown/Frozen Green\"",
+       "cw": "V2 + Triple Black (event); KK2888 brown",
+       "price": "$300",
+       "date": "04.12",
+       "where": "\"Virginia on the Water\" event in Miami (CONFIRMED slots) + adidas US 05.12 — US only",
+       "why": "Pharrell unveiled the Jellyfish V2 at Art Basel Miami; a wider V2 release is due in the coming weeks.",
+       "url": "https://www.soleretriever.com/news/articles/pharrell-williams-adidas-adistar-jellyfish-v2-debut-miami-art-basel",
+       "img": "https://sneakerbardetroit.com/wp-content/uploads/2026/08/pharrell-adidas-adistar-jellyfish-dark-brown-frozen-green-kk2888.jpg",
+       "status": "US ONLY",
+       "eu": false,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "NIKE",
+     "items": [
+      {
+       "brand": "NIKE",
+       "name": "Chevy × Nike Book 2 \"Red Stardust\" (+ \"Light Chocolate\")",
+       "cw": "IO9841-600 / IO9841-200",
+       "price": "$155",
+       "date": "01.12",
+       "where": "Nike.com + Foot Locker FCFS; Nike EU product pages exist, EU stock unconfirmed",
+       "why": "Devin Booker's lowrider-inspired collab with Chevrolet, with white-wall details; resale was well above retail per Sole Retriever.",
+       "url": "https://justfreshkicks.com/?p=248998",
+       "img": "https://justfreshkicks.com/wp-content/uploads/2026/11/chevy-nike-book-2-red-stardust-io9841-600-pair-1.webp",
+       "eu": true,
+       "raffle": false
+      },
+      {
+       "brand": "NIKE",
+       "name": "Air Foamposite One \"Mummy\"",
+       "cw": "Phantom / Barely Volt-Sequoia, glow-in-the-dark shell (IZ1476-001)",
+       "price": "$240",
+       "date": "05.12",
+       "where": "SNKRS, Foot Locker, SNIPES USA; EU availability not confirmed",
+       "why": "A hyped holiday Foamposite with a glow-in-the-dark shell, launched as a SNKRS feature drop.",
+       "url": "https://justfreshkicks.com/?p=247509",
+       "img": "https://justfreshkicks.com/wp-content/uploads/2026/11/nike-air-foamposite-one-mummy-iz1476-001.jpg",
+       "eu": false,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "NEW BALANCE",
+     "items": [
+      {
+       "brand": "NEW BALANCE",
+       "name": "Made in UK 991v2 \"Grounded Depths\" + \"Green Milieu\"",
+       "cw": "Plum / Black (U991WP2) and green suede",
+       "price": "$250",
+       "date": "01.12",
+       "where": "NewBalance.com + select retailers; UK stockists carry it",
+       "why": "Two dark winter suede colourways of the Made in UK 991v2, one of NB's steadiest premium models.",
+       "url": "https://sneakerbardetroit.com/new-balance-991v2-plum-u991wp2/",
+       "img": "https://sneakerbardetroit.com/wp-content/uploads/2026/11/new-balance-991v2-plum-u991wp2-6.jpg",
+       "eu": false,
+       "raffle": false
+      },
+      {
+       "brand": "NEW BALANCE",
+       "name": "Concepts × New Balance 204L \"Pied\"",
+       "cw": "Houndstooth / satin (U204L6BU), women's sizing",
+       "price": "$120",
+       "date": "05.12",
+       "where": "Concepts in-store + online — US only",
+       "why": "Concepts turns the slim 204L into a tribute to the women's suit with houndstooth and satin.",
+       "url": "https://www.soleretriever.com/news/articles/concepts-x-new-balance-204l-pied-release-date-december-2026",
+       "img": "https://images.soleretriever.com/blog/57f7458e0fe7548564731a713ddc5e123567d42e-1240x760.png?rect=0,55,1240,651&w=1200&h=630&fit=fill&auto=format",
+       "status": "US ONLY",
+       "eu": false,
+       "raffle": false
+      },
+      {
+       "brand": "NEW BALANCE",
+       "name": "Sci-Fi Fantasy × New Balance Numeric 770",
+       "cw": "UN770SCF",
+       "price": "$125",
+       "date": "04.12",
+       "where": "Sci-Fi Fantasy, New Balance, select skate shops; no EU retailers named",
+       "why": "The cult skate label opens its NB Numeric collection; the 480 and a Hierro v9 follow on 09.12.",
+       "url": "https://justfreshkicks.com/?p=249748",
+       "img": "https://justfreshkicks.com/wp-content/uploads/2026/12/new-balance-sci-fi-fantasy-collection-un770scf-un480sci-mhiersci-three-quarter.jpg",
+       "eu": false,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "PUMA",
+     "items": [
+      {
+       "brand": "PUMA",
+       "name": "PUMA Majesty CODA \"BLCK INDX\"",
+       "cw": "White / Vapor Gray (410077-01), Black / Totally Taupe (410077-02)",
+       "price": "$130",
+       "date": "01.12",
+       "where": "us.puma.com — US only",
+       "why": "Part of PUMA's CODA collab platform with The Whitaker Group; a small US drop.",
+       "url": "https://footwearmagazine.com/puma-majesty-coda-blck-indx-december-1-2026/",
+       "status": "US ONLY",
+       "eu": false,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "ASICS",
+     "items": [
+      {
+       "brand": "ASICS",
+       "name": "Studio Nicholson × ASICS HYPERSYNC",
+       "cw": "Black / Brown (1203B280-001), Cream / Cream (1203B280-020)",
+       "price": "€230",
+       "date": "04.12",
+       "where": "Studio Nicholson stores + web, select Dover Street Market; listed on ASICS AT",
+       "why": "The London label returns with a pared-back, quiet-luxury take on the wrestling-inspired Hypersync.",
+       "url": "https://hypebeast.com/2026/12/studio-nicholson-asics-hypersync-collaboration-black-brown-cream-cream-release-info",
+       "eu": true,
+       "raffle": false
+      },
+      {
+       "brand": "ASICS",
+       "name": "JICHOI × ASICS HYPERSYNC",
+       "cw": "Black/blue, Seoul-sky blue, pink/purple/red (1203B166)",
+       "price": "$140",
+       "date": "04.12",
+       "where": "ASICS online stores + select retailers globally; EU price not confirmed",
+       "why": "The Seoul designer adds a new laceless closure and patent overlays to the Hypersync.",
+       "url": "https://hypebeast.com/2026/11/jichoi-asics-sportstyle-hypersync",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "SAUCONY",
+     "items": [
+      {
+       "brand": "SAUCONY",
+       "name": "Westside Gunn × Saucony Grid Jazz 9 \"Heelmatic\"",
+       "cw": "All red, snakeskin / hair-on textures (S71047-1)",
+       "price": "€239.99",
+       "date": "04.12",
+       "where": "Saucony.com global; EU at BSTN, asphaltgold, OVERKILL; Footshop raffle",
+       "why": "The rapper's latest Grid Jazz 9 in loud all-red exotics — the easiest hype collab of the week to get in Germany.",
+       "url": "https://www.sneakerjagers.com/en/n/westside-gunn-saucony-grid-jazz-9-scorpion-release/8265",
+       "img": "https://static.clickwire.io/493500/nyupnlsxpvg-s71047-1-saucony-x-westside-gunn-grid-jazz-9-red-red-of-sm-2-1024x10.webp",
+       "status": "RAFFLE",
+       "eu": true,
+       "raffle": true
+      }
+     ]
+    },
+    {
+     "name": "REEBOK",
+     "items": [
+      {
+       "brand": "REEBOK",
+       "name": "Hed Mayner × Reebok NPC Insignia & NPC Boot",
+       "cw": "Insignia White/Black, White/Blue, White/Gum; Boot White/Chalk, Dark Brown/Gum",
+       "price": "$140 / $180",
+       "date": "04.12",
+       "where": "Reebok.com + select retailers incl. BSTN (EU likely)",
+       "why": "The Israeli designer gives the NPC his oversized, deconstructed treatment and adds a mid-cut boot.",
+       "url": "https://justdrops.com/release/reebok/reebok-x-hed-mayner-npc-insignia/100284717",
+       "img": "https://justdrops.com/images/reebok-x-hed-mayner-npc-insignia-100284717-1.jpg",
+       "status": "DATE: ONE CALENDAR SAYS 01.12",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "VANS",
+     "items": [
+      {
+       "brand": "VANS",
+       "name": "Nettspend × OTW by Vans Half Cab 33 Decon",
+       "cw": "Black, distressed embroidery (VN00114CBLK)",
+       "price": "$160",
+       "date": "03.12",
+       "where": "vans.com/otw + Vans The Grove (LA) and 5th Ave (NYC) in-store raffles — US only",
+       "why": "The rapper's \"Early Life Crisis\" Half Cab with distressed embroidery — the hype Vans drop of the week.",
+       "url": "https://www.soleretriever.com/news/articles/nettspend-vans-half-cab-33-decon-release-date-december-2026",
+       "img": "https://images.soleretriever.com/blog/f6de1595657aa9c4d566888afa1052bba6388b08-1240x760.png?rect=0,55,1240,651&w=1200&h=630&fit=fill&auto=format",
+       "status": "US ONLY · RAFFLE",
+       "eu": false,
+       "raffle": true
+      }
+     ]
+    }
+   ],
+   "nothing": "HOKA, On, Salomon, Converse, Under Armour, Li-Ning, Anta"
+  },
+  {
+   "n": 3,
+   "title": "Premium sneakers & shoes",
+   "sub": "3A Labels — 3B Customizers — 3C Tastemakers",
+   "parts": [
+    {
+     "label": "3A — Premium labels & boutique labels",
+     "brands": [],
+     "nothing": "RETERNITY, NAKED Copenhagen, Maha Amsterdam, Axel Arigato, Common Projects, Autry, Golden Goose, Veja, EYTYS, ROA, Diadora, Karhu, Mizuno, Merrell 1TRL (no confirmed drops found — research incomplete this week)"
+    },
+    {
+     "label": "3B — Customizers & DIY studios",
+     "brands": [],
+     "nothing": "JW Studios, Helen Kirkum Studio, Imran Potato, The Shoe Surgeon, Nash Money, Bespoke IND (no confirmed drops found — research incomplete this week)"
+    },
+    {
+     "label": "3C — Tastemakers, media & curators",
+     "brands": [],
+     "nothing": "Hartcopy (adidas Hyperboost Run previewed, no date yet), HIDDEN.NY, JJJJound, Sporty & Rich, Sneaker Freaker, Highsnobiety (no confirmed drops found — research incomplete this week)"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Streetwear",
+   "sub": "apparel, accessories, home & shoes",
+   "brands": [
+    {
+     "name": "SUPREME",
+     "items": [
+      {
+       "brand": "SUPREME",
+       "name": "Supreme Facemask Cordura Down Puffer Jacket",
+       "cw": "Digi Camo / Purple",
+       "price": "$398",
+       "date": "03.12",
+       "where": "Supreme webstore incl. EU",
+       "why": "Pick of the rest of Week 16: a Cordura puffer with a built-in face mask; the drop also had a Washed Box Logo hoodie, studded belts and a New Era beanie.",
+       "url": "https://supremedroplist.com/",
+       "status": "PRICES FROM DROPLIST",
+       "cat": "APPAREL",
+       "eu": true,
+       "raffle": false
+      },
+      {
+       "brand": "SUPREME",
+       "name": "Supreme / Lambretta X300 Scooter",
+       "cw": "Silver",
+       "price": "$9,998",
+       "date": "03.12",
+       "where": "Supreme — regional availability not confirmed",
+       "why": "A Lambretta X300 in Supreme livery, teased in August; the droplist slots it into Week 16 as the season's most absurd object.",
+       "url": "https://supremedroplist.com/",
+       "status": "UNCONFIRMED (DROPLIST ONLY)",
+       "cat": "HOME",
+       "eu": false,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "PALACE",
+     "items": [
+      {
+       "brand": "PALACE",
+       "name": "Palace N-2B Parka",
+       "cw": "Olive / Black / Petrol",
+       "price": "Price n/a",
+       "date": "04.12",
+       "where": "palaceskateboards.com + stores, UK/EU/US 12:00 CET",
+       "why": "The headline outerwear of the Holiday Friday drop: a classic N-2B flight parka in three colours.",
+       "url": "https://hypebeast.com/2026/11/palace-skateboards-holiday-2026-collection-release-info",
+       "cat": "APPAREL",
+       "eu": true,
+       "raffle": false
+      },
+      {
+       "brand": "PALACE",
+       "name": "Palace × New Era Mural 59FIFTY",
+       "cw": "Black / Navy / Realtree camo",
+       "price": "Price n/a",
+       "date": "04.12",
+       "where": "Palace web EU, 12:00 CET",
+       "why": "The Mural print runs across a button-up and a New Era fitted — the Realtree camo cap is the standout.",
+       "url": "https://hypebeast.com/2026/12/best-drops-december-week-1-palace-nike-undercover",
+       "cat": "ACCESSORY",
+       "eu": true,
+       "raffle": false
+      },
+      {
+       "brand": "PALACE",
+       "name": "Palace Teddy Bear",
+       "cw": "Holiday 2026",
+       "price": "Price n/a",
+       "date": "04.12",
+       "where": "Palace web EU",
+       "why": "A plush Palace bear — the obvious stocking-filler of the holiday drop.",
+       "url": "https://hypebeast.com/2026/11/palace-skateboards-holiday-2026-collection-release-info",
+       "cat": "HOME",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "STÜSSY",
+     "items": [
+      {
+       "brand": "STÜSSY",
+       "name": "Stüssy × COMME des GARÇONS 12-piece capsule",
+       "cw": "Zip hoodies, World Tour tees, coach jacket, argyle scarf, satin tote",
+       "price": "Price n/a",
+       "date": "04.12",
+       "where": "stussy.com, CDG + DSM e-shops and select stores, 10:00 local (CET in Europe)",
+       "why": "Upside-down CDG AW84–85 staff-jacket type across a tight capsule — one of the cleanest collabs of the week, released worldwide the same morning.",
+       "url": "https://hypebeast.com/2026/12/stussy-x-comme-des-garcons-cdg-capsule-release-info",
+       "cat": "APPAREL",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "KITH",
+     "items": [
+      {
+       "brand": "KITH",
+       "name": "Kithmas 2026 — The Muppets Monopoly boards + Kermit plush",
+       "cw": "Muppets edition + Kith edition Monopoly",
+       "price": "Price n/a",
+       "date": "04.12",
+       "where": "Kith stores (incl. Paris, London), kith.com, Kith app",
+       "why": "Kith's sixth Kithmas centres on The Muppets, with collectible Monopoly boards and a plush Kermit as the novelty pieces.",
+       "url": "https://www.complex.com/style/a/jaelaniturnerwilliams/kithmas-2026-monopoly-muppets-holiday-collection",
+       "cat": "HOME",
+       "eu": true,
+       "raffle": false
+      },
+      {
+       "brand": "KITH",
+       "name": "Kithmas 2026 × Braun / Fellow kitchen objects",
+       "cw": "Kith-branded appliances and coffee gear",
+       "price": "Price n/a",
+       "date": "04.12",
+       "where": "Kith stores, web and app",
+       "why": "Most of this year's Kithmas is gifts rather than clothes — Braun and Fellow kitchen pieces plus ornaments, mugs and stockings.",
+       "url": "https://hypebeast.com/?post=6825375",
+       "cat": "HOME",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "CARHARTT WIP",
+     "items": [
+      {
+       "brand": "CARHARTT WIP",
+       "name": "Carhartt WIP Holiday 2026 collection",
+       "cw": "OG Santa Fe Coat, OG Detroit Jacket, Madison Cable Sweater, Duck Paisley pyjama set, porcelain homeware",
+       "price": "Price n/a",
+       "date": "04.12",
+       "where": "carhartt-wip.com (EU), app, stores and retailers",
+       "why": "Reissued OG workwear jackets alongside a paisley pyjama set and porcelain homeware — holiday gifting that also works as everyday wear.",
+       "url": "https://hypebeast.com/2026/12/carhartt-wip-bridges-peak-winter-and-early-spring-with-its-holiday-2026-collection",
+       "cat": "APPAREL",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "BAPE",
+     "items": [
+      {
+       "brand": "BAPE",
+       "name": "BAPE × Disney Mickey & Friends Holiday Shark Full Zip Hoodies",
+       "cw": "Green/pink/blue camo + BABY MILO white, family sizes",
+       "price": "Price n/a",
+       "date": "05.12",
+       "where": "us.bape.com + BAPE STORE; EU web not confirmed",
+       "why": "Mickey and Minnie worked into the Shark hoodie, sized for the whole family.",
+       "url": "https://houseofheat.co/a-bathing-ape/disney-mickey-mouse-and-friends-holiday-2026",
+       "cat": "APPAREL",
+       "eu": false,
+       "raffle": false
+      },
+      {
+       "brand": "BAPE",
+       "name": "AAPE FW26 ski collection",
+       "cw": "Insulated ski jacket/pants, down set, ski mask, balaclavas",
+       "price": "Price n/a",
+       "date": "04.12",
+       "where": "aape.com + AAPE stores",
+       "why": "AAPE's first proper skiwear line, from technical shells to a branded ski mask.",
+       "url": "https://hypebeast.com/2026/12/aape-hits-the-slopes-with-a-debut-fw26-ski-collection",
+       "cat": "APPAREL",
+       "eu": false,
+       "raffle": false
+      }
+     ]
+    },
+    {
+     "name": "DENIM TEARS",
+     "items": [
+      {
+       "brand": "DENIM TEARS",
+       "name": "Denim Tears × Timberland \"Cotton Wreath\" 6-Inch Boot + Field Boot",
+       "cw": "Black nubuck / denim",
+       "price": "$400 / $340",
+       "date": "03.12",
+       "where": "BSTN (Munich) first from 03.12, wider release 04.12",
+       "why": "Tremaine Emory's cotton-wreath motif on Timberland's classic boots — with a German retailer first in line.",
+       "url": "https://www.soleretriever.com/news/articles/denim-tears-timberland-collection-release-date-december-2026",
+       "img": "https://images.soleretriever.com/blog/058401ef511ab6ef65340121c11c5f42e86a24f3-1240x760.png?rect=0,55,1240,651&w=1200&h=630&fit=fill&auto=format",
+       "cat": "SHOES",
+       "eu": true,
+       "raffle": false
+      }
+     ]
+    }
+   ],
+   "nothing": "Brain Dead, Butter Goods, Patta, Market, Carhartt, OVO, Gramicci, Aimé Leon Dore"
+  }
+ ],
+ "coming": [
+  {
+   "cat": "Regular",
+   "rows": [
+    {
+     "day": "TUE 08",
+     "text": "Nike Ja 4 \"Wheat\" — $130 — Nike / SNKRS, select retailers",
+     "url": "https://www.nicekicks.com/"
+    },
+    {
+     "day": "THU 10",
+     "text": "Nike G.T. Future \"Galaxy\" — $210 — SNKRS",
+     "url": "https://www.si.com/fannation/sneakers/news/5-best-sneakers-dropping-this-week-december-10-12"
+    },
+    {
+     "day": "THU 10",
+     "text": "Vans Old Skool 36 \"Pearlized Navy\" — $130 — Vans, select retailers",
+     "url": "https://www.nicekicks.com/"
+    },
+    {
+     "day": "FRI 11",
+     "text": "adidas Harden Vol. 11 \"Royalty\" — $160 — adidas, JD Sports, Foot Locker",
+     "url": "https://www.si.com/fannation/sneakers/news/5-best-sneakers-dropping-this-week-december-10-12"
+    },
+    {
+     "day": "FRI 11",
+     "text": "New Balance 990v7 Made in USA \"Black Cement\" — $200 — NB, select retailers (date unconfirmed)",
+     "url": "https://sneakernews.com/2026/11/23/new-balance-990v7-black-u990bk7/"
+    },
+    {
+     "day": "SAT 12",
+     "text": "Air Jordan 11 Retro \"Space Jam\" 30th anniversary — $235 — SNKRS, Foot Locker, JD Sports",
+     "url": "https://www.si.com/fannation/sneakers/news/5-best-sneakers-dropping-this-week-december-10-12"
+    }
+   ]
+  },
+  {
+   "cat": "Collabs & limited",
+   "rows": [
+    {
+     "day": "TUE 08",
+     "text": "PAISABOYS × Nike SB P-Rod Zoom Air Low — $135 — SNKRS",
+     "url": "https://www.nicekicks.com/"
+    },
+    {
+     "day": "WED 09",
+     "text": "Sci-Fi Fantasy × New Balance Numeric 480 + Hierro v9 — NB, Sci-Fi Fantasy",
+     "url": "https://justfreshkicks.com/?p=249748"
+    },
+    {
+     "day": "THU 10",
+     "text": "Ducks of a Feather × Nike SB Dunk Low \"Shout!\" — $140 — online via GOAT",
+     "url": "https://www.soleretriever.com/news/articles/where-to-buy-ducks-of-a-feather-nike-sb-dunk-low-pack-release-date-2026"
+    },
+    {
+     "day": "FRI 11",
+     "text": "Jalen Brunson × Nike Kobe 3 Low Protro \"Arancia\" — $200 — SNKRS, Foot Locker",
+     "url": "https://www.si.com/fannation/sneakers/news/5-best-sneakers-dropping-this-week-december-10-12"
+    },
+    {
+     "day": "FRI 11",
+     "text": "Kith × Nike Air Max 95 \"Kithmas 2026\" — Kith stores, web, app",
+     "url": "https://www.soleretriever.com/news/articles/kith-x-nike-air-max-95-kithmas-collection-release-date-december-2026"
+    },
+    {
+     "day": "FRI 11",
+     "text": "JAIDE × Air Jordan 1 Low OG SP \"Fiberglass\" — $150 — SNKRS, select retailers",
+     "url": "https://houseofheat.co/jordan/jaide-x-air-jordan-1-retro-low-og-sp-ja5925-100"
+    },
+    {
+     "day": "FRI 11",
+     "text": "SOULGOODS × Salomon XA Pro 3D \"Walnut\" — $160 — soulgoods.com, Salomon.com",
+     "url": "https://sneakerbardetroit.com/?p=818817"
+    }
+   ]
+  },
+  {
+   "cat": "Streetwear",
+   "rows": [
+    {
+     "day": "THU 10",
+     "text": "Supreme FW26 Week 17 — Supreme web + stores, 12:00 CET (droplist pending)",
+     "url": "https://drops.gg/"
+    }
+   ]
+  }
+ ],
+ "teaser": {
+  "1": "Nike Goadome Low Foam, Air Jordan 10 \"Sacramento\"",
+  "2": "Westside Gunn × Saucony Grid Jazz 9, Marvel × adidas AE 3 pack",
+  "3": "",
+  "4": "Stüssy × COMME des GARÇONS, Palace Holiday drop"
+ }
+}
