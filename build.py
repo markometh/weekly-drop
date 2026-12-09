@@ -217,6 +217,7 @@ FONT = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;"
 CAP = f"font-size:11px;line-height:16px;text-transform:uppercase;letter-spacing:0.3px;{FONT}"
 TITLE = f"font-size:40px;line-height:38px;font-weight:700;text-transform:uppercase;letter-spacing:-1.2px;{FONT}"
 LINE = "border-top:1px solid #000000;"
+UNSUB = "mailto:marko.meth@gmail.com?subject=Unsubscribe%20The%20Weekly%20Drop&amp;body=STOP"
 
 
 def sp(h):
@@ -270,6 +271,10 @@ def email(issue, site=SITE):
           f'<tr><td align="center" style="{LINE}border-bottom:1px solid #000000;padding:22px 0;text-align:center;{FONT}">'
           f'<a href="{url}" style="color:#000000;text-decoration:underline;font-size:18px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;{FONT}">READ THE FULL ISSUE →</a></td></tr>',
           sp(56), f'<tr><td align="center" style="text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;{FONT}">COMPILED BY CLAUDE — SOURCES LINKED ON EACH ITEM — PRICES &amp; DATES AS REPORTED</td></tr>',
+          sp(24), f'<tr><td align="center" style="{LINE}padding-top:16px;text-align:center;font-size:10px;line-height:15px;letter-spacing:0.5px;color:#555555;{FONT}">'
+          f'YOU GET THIS BECAUSE YOU ARE ON THE WEEKLY DROP LIST.<br>'
+          f'<a href="{UNSUB}" style="color:#000000;text-decoration:underline;font-weight:700;{FONT}">UNSUBSCRIBE</a>'
+          f' &nbsp;—&nbsp; OR SIMPLY REPLY &ldquo;STOP&rdquo;.</td></tr>',
           sp(40), '</table></td></tr></table></td></tr></table></body></html>']
     return "".join(e)
 
