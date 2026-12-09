@@ -256,6 +256,29 @@
     }
    ],
    "nothing": "Test Streetwear A, Test Streetwear B"
+  },
+  {
+   "n": 5,
+   "title": "Up & coming",
+   "sub": "new designers and brands to watch",
+   "brands": [
+    {
+     "name": "STUDIO NEU",
+     "items": [
+      {
+       "brand": "STUDIO NEU",
+       "name": "Studio Neu Panel Jacket",
+       "cw": "Washed black",
+       "price": "€340",
+       "date": "03.12",
+       "where": "studioneu.example, Dover Street Market",
+       "why": "Made-up example: a young label picking up its first big stockists.",
+       "url": "https://example.com/test",
+       "cat": "APPAREL"
+      }
+     ]
+    }
+   ]
   }
  ],
  "coming": [
@@ -294,6 +317,7 @@
   "1": "Nordlicht Court 2, Komet Hoop 3",
   "2": "Komet × Test Boutique 90",
   "3": "Studio Grau Derby Trainer",
-  "4": "Hafen Rain Jacket, Hafen Ceramic Mug"
+  "4": "Hafen Rain Jacket, Hafen Ceramic Mug",
+  "5": "Studio Neu Panel Jacket"
  }
 }
