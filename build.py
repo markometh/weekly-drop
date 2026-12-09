@@ -7,7 +7,7 @@
 
 One JSON file per issue in data/ (shape: docs/example-issue.json). Newest = highest "order".
 Output: issues/<id>.html, index.html (opens the newest issue), archive.html, search.html, search.json.
-Item fields: brand, name, cw, price, date, where, why, url, img?, status?, cat?, label? (Top 3 only).
+Item fields: brand, name, cw, price, date, where, why, url, img?, status?, cat?, label? (Top 3 only), sig? (signature style, Up & coming).
 """
 import argparse, glob, html, json, os, shutil, sys
 
@@ -127,7 +127,8 @@ def card(it, label=None):
     st = f'<br><b>{E(it["status"])}</b>' if it.get("status") else ""
     return (f'<article data-brand="{E(it["brand"].upper())}">{pic(it["url"], it["brand"], it.get("img"), it["name"])}'
             f'<p class="cap">{lab}<b>{E(it["name"])}</b>{cat}<br>{E(it["cw"])}<br>{E(it["price"])} — {E(it["date"])}<br>{E(it["where"])}{st}</p>'
-            f'<p class="why">{E(it["why"])}</p><a class="shop" href="{E(it["url"])}" target="_blank" rel="noopener">SHOP</a></article>')
+            + (f'<p class="sig"><b>SIGNATURE</b> — {E(it["sig"])}</p>' if it.get("sig") else "")
+            + f'<p class="why">{E(it["why"])}</p><a class="shop" href="{E(it["url"])}" target="_blank" rel="noopener">SHOP</a></article>')
 
 
 def brand_blocks(bs):

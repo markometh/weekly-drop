@@ -274,7 +274,8 @@
        "where": "studioneu.example, Dover Street Market",
        "why": "Made-up example: a young label picking up its first big stockists.",
        "url": "https://example.com/test",
-       "cat": "APPAREL"
+       "cat": "APPAREL",
+       "sig": "Made-up example: raw-edge panelling and washed-out blacks."
       }
      ]
     }

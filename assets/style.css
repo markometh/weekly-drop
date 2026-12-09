@@ -47,6 +47,7 @@ main.solo{min-height:100vh;display:flex;flex-direction:column;justify-content:ce
 .pic span{font-size:9px;letter-spacing:1px;color:var(--mute);text-transform:uppercase}
 .cap{font-size:10px;line-height:14px;text-transform:uppercase;margin-top:8px}.g{color:var(--cap)}
 .why{font-size:10px;line-height:14px;color:var(--cap);margin-top:6px}
+.sig{font-size:10px;line-height:14px;margin-top:6px}
 .why a{color:var(--cap)}
 .shop{display:inline-block;font-size:10px;letter-spacing:.5px;margin-top:6px}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #006B3F;outline-offset:2px}
@@ -90,12 +91,12 @@ footer{text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:
 
 /* large & 4K screens: wider column, larger type */
 @media(min-width:1700px){:root{--side:230px;--max:1560px}
- body{font-size:12px}.bar,.mast p,.cap,.why,.shop,.none,.back,.tools,nav.side li a,nav.side p{font-size:12px}
- .cap,.why{line-height:17px}.intro{font-size:13px;line-height:19px;max-width:820px}.grid{gap:16px}
+ body{font-size:12px}.bar,.mast p,.cap,.why,.sig,.shop,.none,.back,.tools,nav.side li a,nav.side p{font-size:12px}
+ .cap,.why,.sig{line-height:17px}.intro{font-size:13px;line-height:19px;max-width:820px}.grid{gap:16px}
  nav.side .wm{font-size:22px;line-height:21px}.theme button,nav.side .lab,nav.side input,nav.side select{font-size:12px}}
 @media(min-width:2400px){:root{--side:260px;--max:1900px}
- body,.bar,.mast p,.cap,.why,.shop,.none,.back,.tools,nav.side li a,nav.side p{font-size:14px}
- .cap,.why{line-height:20px}.intro{font-size:15px;line-height:22px;max-width:960px}.grid{gap:20px}
+ body,.bar,.mast p,.cap,.why,.sig,.shop,.none,.back,.tools,nav.side li a,nav.side p{font-size:14px}
+ .cap,.why,.sig{line-height:20px}.intro{font-size:15px;line-height:22px;max-width:960px}.grid{gap:20px}
  nav.side .wm{font-size:26px;line-height:25px}.theme button,nav.side .lab,nav.side input,nav.side select{font-size:14px}}
 
 /* mobile */
@@ -119,7 +120,7 @@ main{padding:0 14px 60px}
 #bm{width:100%;margin-top:10px;font:inherit;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:0;padding:10px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 10px) 50%;background-size:4px 4px;background-repeat:no-repeat}
 .intro{margin-bottom:28px}
 .grid{gap:6px}
-.cap,.why,.shop{font-size:9px;line-height:12px;letter-spacing:.1px}
+.cap,.why,.sig,.shop{font-size:9px;line-height:12px;letter-spacing:.1px}
 .cap{margin-top:6px;overflow-wrap:anywhere}
 section{padding-top:64px}
 td:first-child{width:52px}td.r{width:44px}
